@@ -6,6 +6,7 @@
 |---|---|
 | `fmaster` | 单提交快照：SO-101 工作代码（最小 WandB / SwanLab + `examples/so101_flow/`） |
 | `ffeature/so101_flow_xvla` | 单提交快照：`fmaster` + `examples/so101_flow_xvla/` |
+| `ftmp/lerobot-v0.7.0` | 官方 lerobot **v0.7.0** 源码的只读单提交快照（depth 1），仅作参考，不含 SO-101 示例 |
 
 - 两个分支的历史都已压缩为一个 snapshot commit，仓库体积大幅减小。
 - 不再保留 `ftmp/lerobot-upstream` 分支：它的完整上游历史是体积的主要来源。
@@ -26,6 +27,20 @@ git diff fmaster FETCH_HEAD -- <path>       # 看具体文件
 
 > 历史已不共享，不能直接 `git merge upstream/main`；如需恢复完整历史，可从备份 bundle 克隆：
 > `git clone C:\fibo\so101\lerobot_history_backup.bundle lerobot-full`
+
+## 更新 v0.7.0 参考快照
+
+`ftmp/lerobot-v0.7.0` 是官方 `v0.7.0` 的单提交源码快照（depth 1），不参与业务开发。
+需要重建或更新时：
+
+```bash
+git fetch --depth=1 upstream refs/tags/v0.7.0:refs/tags/tmp-v0.7.0
+git checkout --orphan ftmp/lerobot-v0.7.0 tmp-v0.7.0
+git add -A
+git commit -m "snapshot: lerobot v0.7.0 (upstream source, depth 1)"
+git tag -d tmp-v0.7.0
+git push --force origin ftmp/lerobot-v0.7.0
+```
 
 ## 日志后端（本项目最小实现）
 
