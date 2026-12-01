@@ -1,65 +1,45 @@
 # 与 LeRobot 上游同步
 
-## 分支结构
+## 分支结构（已压缩历史）
 
 | 分支 | 作用 |
 |---|---|
-| `fmaster` | 工作分支：上游 `89236ea0` + 最小日志改动（WandB / SwanLab backend）+ `examples/so101_flow/` |
-| `ffeature/so101_flow_xvla` | `fmaster` + `examples/so101_flow_xvla/`（完整 X-VLA 流程） |
-| `ftmp/lerobot-upstream` | 官方 [huggingface/lerobot](https://github.com/huggingface/lerobot) `main` 的只读镜像，精确跟踪最新版本 |
+| `fmaster` | 单提交快照：SO-101 工作代码（最小 WandB / SwanLab + `examples/so101_flow/`） |
+| `ffeature/so101_flow_xvla` | 单提交快照：`fmaster` + `examples/so101_flow_xvla/` |
+| `ftmp/lerobot-v0.7.0` | 官方 lerobot **v0.7.0** 源码的只读单提交快照（depth 1），仅作参考，不含 SO-101 示例 |
 
-- `fmaster` / `ffeature/so101_flow_xvla`：日常开发与实验使用。
-- `ftmp/lerobot-upstream`：只用来查看/取用上游最新代码，不在上面写业务代码。
+- 两个分支的历史都已压缩为一个 snapshot commit，仓库体积大幅减小。
+- 不再保留 `ftmp/lerobot-upstream` 分支：它的完整上游历史是体积的主要来源。
+- 压缩前的完整历史已备份到：
+  `C:\fibo\so101\lerobot_history_backup.bundle`
 
-## 为什么 fmaster 不直接跟着最新上游
+## 查看上游最新代码
 
-上游在 `89236ea0` 之后把实验跟踪从 **WandB 换成了 Trackio**：
-
-- 删除 `src/lerobot/common/wandb_utils.py`
-- 新增 `src/lerobot/common/trackio_utils.py`、`TrackioConfig`
-- 训练入口与配置结构也有较大调整
-
-而 `fmaster` 需要保留 WandB / SwanLab 的最小实现。因此不把 `upstream/main` 整体合进 `fmaster`，
-最新上游单独放在 `ftmp/lerobot-upstream`，避免日志功能被上游改动覆盖。
-
-## 更新上游镜像
-
-`ftmp/lerobot-upstream` 已配置为：**pull 来自 `upstream/main`，push 到 `origin`**。
+`upstream` remote 仍然保留，需要时按需拉取（不要再常驻完整历史）：
 
 ```bash
-git fetch upstream
-git checkout ftmp/lerobot-upstream
-git pull                 # 从 upstream/main 快进
-git push                 # 更新 origin/ftmp/lerobot-upstream
+git fetch upstream main
+git diff fmaster FETCH_HEAD --stat          # 看上游与当前代码差异
+git diff fmaster FETCH_HEAD -- <path>       # 看具体文件
 ```
 
-首次在其他机器上使用：
+需要采用某个上游改动时，手动 apply / cherry-pick 对应 diff。
+
+> 历史已不共享，不能直接 `git merge upstream/main`；如需恢复完整历史，可从备份 bundle 克隆：
+> `git clone C:\fibo\so101\lerobot_history_backup.bundle lerobot-full`
+
+## 更新 v0.7.0 参考快照
+
+`ftmp/lerobot-v0.7.0` 是官方 `v0.7.0` 的单提交源码快照（depth 1），不参与业务开发。
+需要重建或更新时：
 
 ```bash
-git remote add upstream https://github.com/huggingface/lerobot.git
-git fetch upstream
-```
-
-## 从上游取改动到 fmaster
-
-```bash
-git fetch upstream
-git log --oneline fmaster..ftmp/lerobot-upstream     # 查看上游新增提交
-
-# 只取需要的改动（推荐）
-git checkout fmaster
-git cherry-pick <sha>
-
-# 或对与日志无关的模块做局部 merge，再解决冲突
-git push origin fmaster
-```
-
-同步到完整分支：
-
-```bash
-git checkout ffeature/so101_flow_xvla
-git merge fmaster
-git push origin ffeature/so101_flow_xvla
+git fetch --depth=1 upstream refs/tags/v0.7.0:refs/tags/tmp-v0.7.0
+git checkout --orphan ftmp/lerobot-v0.7.0 tmp-v0.7.0
+git add -A
+git commit -m "snapshot: lerobot v0.7.0 (upstream source, depth 1)"
+git tag -d tmp-v0.7.0
+git push --force origin ftmp/lerobot-v0.7.0
 ```
 
 ## 日志后端（本项目最小实现）
@@ -77,7 +57,7 @@ pip install -e ".[training]"     # wandb / swanlab / accelerate
 - `src/lerobot/configs/default.py`：`WandBConfig.backend: str = "wandb"`
 - `src/lerobot/common/wandb_utils.py`：按 `backend` 初始化 WandB / SwanLab
 
-## 如果要完全跟进最新上游
+## 注意
 
-需要把日志后端迁移到上游的 Trackio（或在新版训练入口上重新接入 WandB / SwanLab）。
-这属于较大的核心改动，建议单独开分支处理，验证后再合并，不要直接改 `fmaster`。
+- 压缩历史后，与上游的同步方式是“按需 fetch + 手动 diff/patch”，不再依赖长期保留的上游分支。
+- Gitee 免费仓库不支持 LFS；如果推送到 Gitee，需跳过 LFS 上传，`tests/artifacts` 会保留为指针。
