@@ -1,0 +1,97 @@
+# ==========================================================================
+# 关节角 -> 末端位姿 转换配置（SO-101 单臂，LeRobot 数据集 -> X-VLA）
+# ==========================================================================
+# 命名来源标注（后面注释统一用这两个前缀）：
+#   [LeRobot] 数据集/电机侧名字：meta/info.json 的 features 名、向量列名，如
+#             observation.state、shoulder_pan.pos、gripper.pos
+#   [URDF]    模型侧名字：so101_new_calib_with_handeye.urdf 里的 link / joint，
+#             本 URDF 的臂关节叫 "1".."5"，根 link 叫 base，末端 link 叫 jaw
+#
+# 输出维度 = 3 (xyz) + 6 (rot6d) + 1 (gripper) = 10
+# ==========================================================================
+
+# [URDF] 模型文件。相对路径按「本配置文件所在目录」解析，
+# 因此 ../SO101_sim/... 即 joint_to_ee/SO101_sim/so101_new_calib_with_handeye.urdf
+urdf: ../SO101_sim/so101_new_calib_with_handeye.urdf
+
+# [URDF] 位姿参考系（链的起点）。省略则自动取 URDF 根 link
+# 注意：本 URDF 的根是 base，不是官方 so101_new_calib.urdf 的 base_link
+base_link: base
+
+# 位姿格式: xyz | xyz_rot6d | xyz_quat | xyz_euler | xyz_axisangle | xyz_rotmat
+# xyz_rot6d 与 X-VLA 的 6D 旋转一致，推荐
+pose_format: xyz_rot6d
+
+# 四元数顺序，仅在 pose_format=xyz_quat 时生效: xyzw | wxyz
+quat_order: xyzw
+
+# [LeRobot] 数据集关节角单位: deg | rad。SO-101 数据集里是「度」
+joint_unit: deg
+
+# [LeRobot] 需要原地替换的特征名（必须与 meta/info.json 里的 features 一致）：
+#   action             策略训练的目标动作
+#   observation.state  策略的本体观测（建议与 action 一起转换，保持同一空间）
+# 也可写成详细形式，单独指定 chains / passthrough：
+#   inputs:
+#     action:            {chains: [arm], passthrough: auto}
+#     observation.state: {chains: [arm], passthrough: auto}
+#   passthrough: auto=未用到的列原样追加到输出末尾；[]=丢弃；[列名或下标]=只保留这些列
+inputs:
+  - action
+  - observation.state
+
+# 额外保留一份原始关节角，便于排查/可视化（X-VLA 训练不使用）
+keep_joint_state: true
+# [LeRobot] 原始关节角存到哪个特征名（仅上面的开关为 true 时生效）
+joint_state_feature: observation.state.joint
+# [LeRobot] 原始关节角来自哪个特征（默认 observation.state）
+# joint_state_source: observation.state
+
+chains:
+  - name: arm            # 输出特征名前缀（arm.x / arm.rot6d.0 / arm.gripper），自定义
+    # [URDF] 末端 link: jaw = 夹爪活动端
+    # 想输出相机位姿时改成 handeye_cam（该 URDF 有手眼相机分支）
+    # jaw 由 URDF 关节 "6" 驱动，本配置不映射它，因此按 0°（未闭合）计算
+    end_effector_link: jaw
+
+    # 可选 TCP 偏移，作用在末端 link 坐标系下：tool_xyz 单位 m，tool_rpy 单位 rad
+    # 旋转顺序与 URDF 一致 (Rz @ Ry @ Rx)。不需要偏移就都留 0
+    tool_xyz: [0.0, 0.0, 0.0]
+    tool_rpy: [0.0, 0.0, 0.0]
+
+    # [LeRobot] 键 = 数据集特征里的一维（优先用名字，查 info.json 的 names；
+    #           数据集没有 names 时可用下标 0..4，下标从 0 开始）
+    # [URDF]   joint 值 = URDF 关节名，本 URDF 是数字，建议加引号
+    # 每个映射还可加:
+    #   unit:   rad | deg   覆盖顶层 joint_unit（[LeRobot] 单位）
+    #   scale:  -1.0        方向相反时取负
+    #   offset: 0.0         零位偏移，单位 rad（[URDF] 侧）
+    # 最终 q = 原值 * unit_scale * scale + offset
+    # 只有这里出现的列参与 FK，特征里其余列默认原样保留
+    joints:
+      shoulder_pan.pos: {joint: "1"}    # 1 = shoulder_pan
+      shoulder_lift.pos: {joint: "2"}   # 2 = shoulder_lift
+      elbow_flex.pos: {joint: "3"}      # 3 = elbow_flex
+      wrist_flex.pos: {joint: "4"}      # 4 = wrist_flex
+      wrist_roll.pos: {joint: "5"}      # 5 = wrist_roll
+
+    # [LeRobot] 夹爪作为额外 1 维拼在位姿末尾，不参与 FK
+    #   dataset: 数据集列名
+    #   mode: raw  = 原值透传
+    #         norm = (value - min) / (max - min)，再裁剪到 [0, 1]
+    #   min/max 用数据集的原始量纲（SO-101 的 gripper.pos 约 0~100）
+    # 注意：被 gripper 用掉的列不能再写进上面的 joints
+    # 不需要夹爪维度时整段删除（输出变成 9 维）
+    gripper:
+      dataset: gripper.pos
+      mode: norm
+      min: 0.0
+      max: 100.0
+
+  # ---- 第二条链示例（双臂 / 灵巧手）：各自的 URDF、link、关节都独立 ----
+  # - name: hand
+  #   urdf: path/to/dexterous_hand.urdf     # [URDF]
+  #   base_link: hand_base_link             # [URDF]
+  #   end_effector_link: index_fingertip    # [URDF]
+  #   joints:
+  #     index_0.pos: {joint: index_joint_0} # [LeRobot] -> [URDF]

@@ -1,0 +1,45 @@
+# ==========================================================================
+# URDF 检查配置：带手眼相机的 SO-101 仿真 URDF
+# ==========================================================================
+# 用法：
+#   python urdf_check/urdf_viewer.py -c urdf_check/config/so101_handeye.yaml
+#   python urdf_check/urdf_probe.py -c urdf_check/config/so101_handeye.yaml
+#
+# 这份 URDF（SO101_sim/so101_new_calib_with_handeye.urdf）的命名和官方
+# so101_new_calib.urdf 不同，照抄官方配置会报「URDF 中没有末端 link」：
+#   1. 根 link 叫 base（不是 base_link）；
+#   2. 5 个臂关节名是 "1".."5"（肩→腕），"6" 是夹爪，YAML 里数字名要加引号；
+#   3. 它有夹爪 jaw 和手眼相机 handeye_cam 两个分支，这里取 jaw 作末端；
+#      想看相机位姿时在命令行加 --ee-link handeye_cam。
+#
+# 该格式与 joint_to_ee/config/so101_ee.yaml 兼容，可以直接复制/复用。
+
+urdf: ../../joint_to_ee/SO101_sim/so101_new_calib_with_handeye.urdf
+base_link: base
+
+# 默认关节单位：SO-101 的 Position 读数是「度」
+joint_unit: deg
+
+chains:
+  - name: arm
+    end_effector_link: jaw
+
+    # 数据集列名 (电机名 .pos) -> URDF 关节名
+    # 方向相反时加 scale: -1；零位有偏差时加 offset (rad)
+    joints:
+      shoulder_pan.pos: {joint: "1"}
+      shoulder_lift.pos: {joint: "2"}
+      elbow_flex.pos: {joint: "3"}
+      wrist_flex.pos: {joint: "4"}
+      wrist_roll.pos: {joint: "5"}
+      # 需要把夹爪开合也算进正运动学时，去掉下面这行注释，
+      # 同时删掉末尾的 gripper 段 (同一列不能既进 FK 又当额外 1 维)。
+      # gripper.pos: {joint: "6"}
+
+    # 夹爪开合作为额外的 1 维拼在位姿后面 (joint_to_ee 用，viewer 忽略)。
+    # 不需要时整段删除。
+    gripper:
+      dataset: gripper.pos
+      mode: norm
+      min: 0.0
+      max: 100.0

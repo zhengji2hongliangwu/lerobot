@@ -1,0 +1,60 @@
+# ============================================================
+# SO-101 数据集动作回放配置
+# 修改本文件参数后，运行 python replay.py 即可
+# ============================================================
+
+# ---------------- 数据集 ----------------
+dataset:
+  repo_id: local/pickup_demo          # 数据集 ID（需与录制时一致，仅作标识）
+  root: ../outputs/datasets/pickup_put_ee_quat   # 数据集所在目录（可任意指定）
+  episodes: [0]                       # 要回放的 episode 列表，如 [0] 或 [0, 3, 5]
+
+# ---------------- Follower 从动臂 ----------------
+# 回放只需要 follower，不需要 leader 和摄像头
+follower:
+  type: so101_follower
+  port: COM10                         # 串口
+  id: follower_arm_R07260614          # 设备标识（对应标定文件）
+  disable_torque_on_disconnect: true
+  use_degrees: true
+  num_read_retries: 2
+  max_relative_target: null
+
+# ---------------- 回放控制 ----------------
+replay:
+  fps: 30                             # 回放帧率（应与数据集录制 fps 一致，null=自动用数据集的 fps）
+  episode_interval_s: 3               # 多个 episode 之间的停顿秒数（让你复位场景）
+  play_sounds: true                   # 语音播报
+
+# ---------------- 末端运动学（URDF IK）----------------
+# 数据集动作若是末端位姿列（names 含 pos/rot6d/quat 等，如 record 存下的 action.ee），
+# 自动用 IK 反解成关节角再下发；动作是关节空间时本段不参与计算。
+ee:
+  enabled: true
+  urdf: ../process/joint_to_ee/SO101_sim/so101_new_calib_with_handeye.urdf  # 相对本文件
+  base_link: base                     # [URDF]
+  end_effector_link: jaw              # [URDF]
+  pose_format: xyz_quat              # 必须与数据集动作列的位姿格式一致xyz_quat/xyz_rot6d/xyz_euler/xyz_axis
+  quat_order: xyzw                    # 仅 xyz_quat 生效
+  joint_unit: deg                     # [LeRobot] 与 follower.use_degrees 对应
+  joints:                             # [LeRobot 列名] -> [URDF 关节名]，顺序即向量顺序
+    shoulder_pan.pos: "1"
+    shoulder_lift.pos: "2"
+    elbow_flex.pos: "3"
+    wrist_flex.pos: "4"
+    wrist_roll.pos: "5"
+  gripper:                            # [LeRobot] 夹爪列，只归一化、不参与 FK
+    dataset: gripper.pos
+    mode: norm
+    min: 0
+    max: 100
+  ik:                                 # 参数含义详见 record/config.yaml
+    max_iters: 30
+    tol_pos: 0.0005
+    tol_rot: 0.005
+    damping: 0.01
+    max_dq_deg: 12.0
+    use_limits: true
+    limit_margin_deg: 1.0
+    deadband_deg: 0.25                # 关节命令死区 (deg)，小于该值不下发，抑制静止抖动
+    max_step_deg: 8.0                 # 单帧关节增量上限 (deg)，30Hz 下约 240°/s

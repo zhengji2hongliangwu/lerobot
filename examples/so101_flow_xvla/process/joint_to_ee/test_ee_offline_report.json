@@ -1,0 +1,56 @@
+{
+  "mode": "offline",
+  "generated_at": "2026-10-22T11:34:01",
+  "config": "C:\\fibo\\so101\\lerobot-0.6.1\\my_dataset_deal\\joint_to_ee\\config\\so101_ee.yaml",
+  "urdf": "C:\\fibo\\so101\\lerobot-0.6.1\\my_dataset_deal\\joint_to_ee\\SO101_sim\\so101_new_calib_with_handeye.urdf",
+  "chain_urdfs": {
+    "arm": "C:\\fibo\\so101\\lerobot-0.6.1\\my_dataset_deal\\joint_to_ee\\SO101_sim\\so101_new_calib_with_handeye.urdf"
+  },
+  "checks": [
+    {
+      "name": "arm URDF 解析",
+      "status": "PASS",
+      "detail": "so101_new_calib_with_handeye.urdf: joints=9, links=10"
+    },
+    {
+      "name": "arm/1 limit",
+      "status": "PASS",
+      "detail": "[-1.9199, +1.9199]"
+    },
+    {
+      "name": "arm/2 limit",
+      "status": "PASS",
+      "detail": "[-1.7453, +1.7453]"
+    },
+    {
+      "name": "arm/3 limit",
+      "status": "PASS",
+      "detail": "[-1.7453, +1.5708]"
+    },
+    {
+      "name": "arm/4 limit",
+      "status": "PASS",
+      "detail": "[-1.6581, +1.6581]"
+    },
+    {
+      "name": "arm/5 limit",
+      "status": "PASS",
+      "detail": "[-1.3700, +4.4907]"
+    },
+    {
+      "name": "arm/6 limit",
+      "status": "PASS",
+      "detail": "[-0.2000, +1.7453]"
+    },
+    {
+      "name": "arm q=0 FK",
+      "status": "PASS",
+      "detail": "p=[0.0004, -0.3009, 0.2857]"
+    },
+    {
+      "name": "arm/6 映射",
+      "status": "WARN",
+      "detail": "未在 YAML 中映射，FK 时按 0 处理"
+    }
+  ]
+}

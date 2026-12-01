@@ -1,0 +1,31 @@
+# ==========================================================================
+# URDF 检查配置 (urdf_viewer.py / urdf_probe.py 共用)
+# ==========================================================================
+# 官方 SO-101 URDF（mesh 在 urdf 同级的 assets/ 目录下找）。
+# 想检查带手眼相机的那份仿真 URDF，用 -c config/so101_handeye.yaml。
+
+urdf: ../../../visualize/lerobot-dataset-visualizer/frontend/public/urdf/so101/so101_new_calib.urdf
+base_link: base_link
+
+# 默认关节单位：SO-101 的 Position 读数是「度」
+joint_unit: deg
+
+chains:
+  - name: arm
+    end_effector_link: gripper_frame_link
+
+    # 数据集列名 (电机名 .pos) -> URDF 关节名
+    # 方向相反时加 scale: -1；零位有偏差时加 offset (rad)
+    joints:
+      shoulder_pan.pos: {joint: shoulder_pan}
+      shoulder_lift.pos: {joint: shoulder_lift}
+      elbow_flex.pos: {joint: elbow_flex}
+      wrist_flex.pos: {joint: wrist_flex}
+      wrist_roll.pos: {joint: wrist_roll}
+
+    # 夹爪开合作为额外的 1 维拼在位姿后面 (joint_to_ee 用，viewer 忽略)。
+    gripper:
+      dataset: gripper.pos
+      mode: norm
+      min: 0.0
+      max: 100.0

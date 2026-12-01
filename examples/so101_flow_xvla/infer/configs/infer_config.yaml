@@ -1,0 +1,146 @@
+# ============================================================
+# SO-101 X-VLA 推理配置文件
+# 修改本文件参数后，运行 python infer.py 即可
+# ============================================================
+
+# ---------------- 预训练模型 ----------------
+policy:
+  # 模型路径或 HuggingFace repo ID
+  # 官方预训练: "lerobot/xvla-base"
+  # 本地微调: "outputs/train/xxx/checkpoints/xxxx/pretrained_model"
+  # path: "lerobot/xvla-base"
+  # path: "C:/fibo/so101/lerobot_flow/models/last/pretrained_model"
+  path: "C:/fibo/so101/lerobot_flow/models/xvla_pickup_put_20/003000/pretrained_model"
+  # path: "C:/fibo/so101/lerobot_flow/models/xvla_pickup_put_20/2026-10-26_07-25-24_xvla_pickup_put_ee/last/pretrained_model"
+  device: cuda                # cuda / cpu
+  dtype: bfloat16             # float32 / bfloat16
+  use_amp: false              # 混合精度推理（bfloat16 时建议 true）
+
+# ---------------- 域适配 ----------------
+domain:
+  # domain_id 决定使用哪组 soft prompt
+  # 预训练占用表:
+  #   0=Bridge, 1=RT1, 2=Calvin, 3=LIBERO, 4=WidowX-air
+  #   5=AIR-AGILEX-HQ, 6=RoboTwin2, 7=RoboCasa, 8=VLABench
+  #   9=AGIBOT-challenge, 10=AIR-AGILEX, 18=AIRBOT
+  # SO-101 与 AIRBOT 接近，推荐用 18；或用未占用的 11-17, 19-29
+  # models/last 用 lerobot-train 训练（无 domain_id 字段），走默认值 0
+  domain_id: 0
+
+# ---------------- 任务指令 ----------------
+task:
+  # 自然语言任务描述，VLM 会理解这段文字生成动作
+  # 例如: "pick up the block and place it on the right side"
+  instruction: "pick up object"
+
+# ---------------- Leader 主控臂（推理时可不连接）----------------
+leader:
+  type: so101_leader
+  port: COM9
+  id: leader_arm_R12260614
+  use_degrees: true
+  num_read_retries: 2
+
+# ---------------- Follower 从动臂 ----------------
+follower:
+  type: so101_follower
+  port: COM10
+  id: follower_arm_R07260614
+  disable_torque_on_disconnect: true
+  use_degrees: true
+  num_read_retries: 2
+  max_relative_target: null
+  position_p_coefficient: 16
+  position_i_coefficient: 0
+  position_d_coefficient: 32
+
+# ---------------- 摄像头 ----------------
+cameras:
+  # Follower 臂上摄像头（腕视）
+  wrist:
+    type: opencv
+    index_or_path: 0
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb
+    rotation: 0
+    warmup_s: 1
+    fourcc: MJPG
+  # 外置顶视角摄像头
+  top:
+    type: opencv
+    index_or_path: 2
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb
+    rotation: 0
+    warmup_s: 1
+    fourcc: MJPG
+
+# ---------------- 推理控制 ----------------
+inference:
+  fps: 30                      # 控制频率，必须与训练数据集 fps 一致（pickup_demo 训练 fps=30）
+  duration_s: 600               # 单回合运行时长（秒）
+  reset_time_s: 10             # 回合间复位时长（秒）
+  num_episodes: 3              # 运行回合数
+  warmup_s: 2                  # 模型预热秒数（首次推理较慢）
+
+# ---------------- 显示与可视化 ----------------
+display:
+  display_data: true           # 显示摄像头画面
+  display_mode: rerun          # rerun / foxglove
+  play_sounds: true            # 语音播报
+
+# ---------------- 安全 ----------------
+safety:
+  # 单步动作最大变化量，null=不限；设为正数防止动作突变
+  max_action_delta: null
+  # 动作裁剪范围 [min, max]，null=不裁剪
+  action_clip_min: null
+  action_clip_max: null
+
+# ---------------- 末端运动学（URDF IK）----------------
+# 模型输出若是末端位姿（output_features.action 维度=末端列宽，或 names 含 pos/rot6d 等），
+# 自动用 IK 反解成关节角再下发；模型输出是关节角度时不参与计算，行为与原来一致。
+
+# pose_format： # 位姿格式 -> 维度（与 joint_to_ee 保持一致）
+# POSE_FORMATS = {
+#     "xyz": 3,
+#     "xyz_rot6d": 9,
+#     "xyz_quat": 7,
+#     "xyz_euler": 6,
+#     "xyz_axisangle": 6,
+#     "xyz_rotmat": 12,
+# }
+ee:
+  enabled: true
+  urdf: ../so101_sim/so101_new_calib_with_handeye.urdf  # 相对本文件
+  base_link: base                     # [URDF]
+  end_effector_link: jaw              # [URDF]
+  pose_format: xyz_rot6d              # 必须与模型动作列的位姿格式一致
+  quat_order: xyzw                    # 仅 xyz_quat 生效
+  joint_unit: deg                     # [LeRobot] 与 follower.use_degrees 对应
+  state: joint                        # observation.state 喂什么：joint=关节角 / ee=末端位姿
+  joints:                             # [LeRobot 列名] -> [URDF 关节名]，顺序即向量顺序
+    shoulder_pan.pos: "1"
+    shoulder_lift.pos: "2"
+    elbow_flex.pos: "3"
+    wrist_flex.pos: "4"
+    wrist_roll.pos: "5"
+  gripper:                            # [LeRobot] 夹爪列，只归一化、不参与 FK
+    dataset: gripper.pos
+    mode: norm
+    min: 0
+    max: 100
+  ik:                                 # 参数含义详见 record/config.yaml
+    max_iters: 30
+    tol_pos: 0.0005
+    tol_rot: 0.005
+    damping: 0.01
+    max_dq_deg: 12.0
+    use_limits: true
+    limit_margin_deg: 1.0
+    deadband_deg: 0.25                # 关节命令死区 (deg)，小于该值不下发，抑制静止抖动
+    max_step_deg: 8.0                 # 单帧关节增量上限 (deg)，30Hz 下约 240°/s

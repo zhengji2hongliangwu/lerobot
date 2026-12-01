@@ -1,0 +1,157 @@
+# ============================================================
+# SO-101 X-VLA EE6D 绝对位姿模型 —— 实机测试配置
+# checkpoint: 2026-10-26/07-25-24_xvla_pickup_put_ee（absolute）
+# 用法: python infer.py --config configs/infer_ee_absolute_real.yaml
+#
+# 与 infer_ee_absolute.yaml 的差异只有两处（都跟实机行程有关）：
+#   1. ee.urdf 换成 make_real_urdf.py 用本机标定生成的实机 URDF；
+#   2. ee.fibo_ik.limit_pad_deg = 0 —— 限位已是实测值，不再额外放宽。
+# 实测（265 帧验证集）：收敛 100%、位置残差 0.003 mm。
+# ============================================================
+
+# ---------------- 预训练模型 ----------------
+policy:
+  path: "C:/fibo/so101/lerobot_flow/models/xvla_pickup_put_20/2026-10-26/07-25-24_xvla_pickup_put_ee/last"
+  device: cuda                # cuda / cpu
+  dtype: bfloat16             # float32 / bfloat16
+  use_amp: false
+  # 动作块执行步数：每 10 帧（0.33 s）重新推理一次，兼顾闭环修正与推理耗时
+  n_action_steps: 10
+  # 去噪步数覆盖（null=沿用 checkpoint 的 10）。降到 5 可让单次推理 ~114ms -> ~70ms
+  num_denoising_steps: null
+
+# ---------------- 域适配 ----------------
+domain:
+  # 该 checkpoint 训练时 domain_id=0（见 policy_preprocessor.json）
+  domain_id: 0
+
+# ---------------- 任务指令 ----------------
+task:
+  # 必须与训练数据集 meta/tasks.parquet 中的描述一致
+  instruction: "pick up object"
+
+# ---------------- Leader 主控臂（推理时可不连接）----------------
+leader:
+  type: so101_leader
+  port: COM9
+  id: leader_arm_R12260614
+  use_degrees: true
+  num_read_retries: 2
+
+# ---------------- Follower 从动臂 ----------------
+follower:
+  type: so101_follower
+  port: COM10
+  id: follower_arm_R07260614     # 与 make_real_urdf.py 取标定文件的 id 一致
+  disable_torque_on_disconnect: true
+  use_degrees: true
+  num_read_retries: 2
+  max_relative_target: null
+  position_p_coefficient: 16
+  position_i_coefficient: 0
+  position_d_coefficient: 32
+
+# ---------------- 摄像头 ----------------
+cameras:
+  # 腕视 -> checkpoint rename_map: observation.images.wrist -> image2
+  wrist:
+    type: opencv
+    index_or_path: 0
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb
+    rotation: 0
+    warmup_s: 1
+    fourcc: MJPG
+  # 顶视 -> checkpoint rename_map: observation.images.top -> image
+  top:
+    type: opencv
+    index_or_path: 2
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb
+    rotation: 0
+    warmup_s: 1
+    fourcc: MJPG
+
+# ---------------- 推理控制 ----------------
+inference:
+  fps: 30                      # 必须与训练数据集 fps 一致
+  duration_s: 600
+  reset_time_s: 10
+  num_episodes: 3
+  warmup_s: 2
+
+# ---------------- 显示与可视化 ----------------
+display:
+  display_data: true
+  display_mode: rerun          # rerun / foxglove
+  play_sounds: true
+
+# ---------------- 安全 ----------------
+safety:
+  max_action_delta: null
+  action_clip_min: null
+  action_clip_max: null
+
+# ---------------- 动作块融合 / 执行侧限速 ----------------
+#   max_lin_step_m 末端单帧最大位移(m)。0.004 在 30fps 下只有 0.12 m/s，
+#                  而训练数据单帧位移 p90=9.1mm、峰值 12.3mm、41% 的帧超过 4mm，
+#                  所以快速段会被压慢到约 1/3。想恢复速度调到 0.010~0.012。
+#   ema_alpha      一阶低通：0=关闭，越大越平滑也越滞后（0.4 约滞后 2 帧）。
+#   blend_decay    多块融合权重 exp(-decay*k)，越大越偏向最新预测。
+action_filter:
+  enable: true
+  blend_decay: 0.1
+  ema_alpha: 0.4
+  max_lin_step_m: 0.004
+
+# ---------------- 末端运动学（URDF IK）----------------
+ee:
+  enabled: true
+  # 实机 URDF：由 tools/make_real_urdf.py 用 follower_arm_R07260614.json 的标定行程
+  # 覆盖出厂限位后生成（相对本文件）。关节限位 = 实测行程：
+  #   1 ±115.43°  2 ±104.09°  3 ±96.44°  4 ±102.29°  5 ±180°  6 夹爪未改
+  urdf: ../so101_sim/so101_new_calib_with_handeye_real.urdf
+  base_link: base
+  end_effector_link: jaw
+  pose_format: xyz_rot6d        # 与训练数据一致（arm.pos.* + arm.rot6d.* + gripper_norm）
+  quat_order: xyzw
+  joint_unit: deg
+  state: ee                     # 本模型 observation.state 是 10 维末端位姿
+  ik_backend: fibo              # 用 fibo_motion；导入失败会自动回退 numpy
+  joints:
+    shoulder_pan.pos: "1"
+    shoulder_lift.pos: "2"
+    elbow_flex.pos: "3"
+    wrist_flex.pos: "4"
+    wrist_roll.pos: "5"
+  gripper:
+    dataset: gripper.pos
+    mode: norm
+    min: 0
+    max: 100
+  # fibo_motion 专属参数（infer.py 只读这一段；numpy 回退不看）
+  fibo_ik:
+    backend: auto               # auto / msdls / trac_ik
+    attempts: 3                 # MS-DLS 多起点次数
+    solve_type: 0               # 0=Speed（仅 backend=trac_ik 时生效）
+    use_analytic: false         # SO-101 几何不匹配解析解模板，保持 false
+    position_only: false
+    timeout: 0.02               # 单帧时间预算(s)
+    limit_pad_deg: 0.0          # 实机 URDF 已是实测限位，不要再放宽
+    deadband_deg: 0.25          # 死区，抑制静止抖动
+    max_step_deg: 8.0           # 单帧关节增量上限，30Hz 下约 240°/s
+  # 下面这段只在 ik_backend=numpy 时生效；fibo 回退时用的是内部 margin=0 的链
+  ik:
+    max_iters: 30
+    tol_pos: 0.0005
+    tol_rot: 0.005
+    damping: 0.01
+    max_dq_deg: 12.0
+    use_limits: true
+    limit_margin_deg: 1.0
+    deadband_deg: 0.25
+    max_step_deg: 8.0

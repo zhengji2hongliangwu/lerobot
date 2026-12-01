@@ -1,0 +1,103 @@
+{
+  "config": "C:\\fibo\\so101\\lerobot-0.6.1\\my_dataset_deal\\urdf_check\\config\\so101_check.yaml",
+  "urdf": "C:\\fibo\\so101\\SO-ARM100教程资料\\SO-ARM100教程资料\\SO101_sim_urdf_with_handeye_cam\\SO101_sim\\so101_new_calib_with_handeye.urdf",
+  "chain": "arm",
+  "joints": [
+    {
+      "joint": "1",
+      "dataset_key": "shoulder_pan.pos",
+      "unit": "deg",
+      "scale": 1.0,
+      "offset": 0.0,
+      "actual_deg": [
+        -115.86813186813187,
+        116.21978021978022
+      ],
+      "calib_deg": [
+        -116.04395604395604,
+        116.04395604395604
+      ],
+      "urdf_limit_rad": [
+        -1.91986,
+        1.91986
+      ],
+      "urdf_limit_deg": [
+        -109.99987525598623,
+        109.99987525598623
+      ],
+      "suggestion": "URDF 行程与实机不一致: 以实机范围为准"
+    },
+    {
+      "joint": "2",
+      "dataset_key": "shoulder_lift.pos",
+      "unit": "deg",
+      "scale": 1.0,
+      "offset": 0.0,
+      "actual_deg": [
+        -104.21978021978022,
+        104.48351648351648
+      ],
+      "calib_deg": [
+        -104.3956043956044,
+        104.3956043956044
+      ],
+      "urdf_limit_rad": [
+        -1.74533,
+        1.74533
+      ],
+      "urdf_limit_deg": [
+        -100.00004285756798,
+        100.00004285756798
+      ],
+      "suggestion": "方向相反 -> scale=-1"
+    },
+    {
+      "joint": "3",
+      "dataset_key": "elbow_flex.pos",
+      "unit": "deg",
+      "scale": 1.0,
+      "offset": 0.0,
+      "actual_deg": [
+        -96.35164835164835,
+        96.7032967032967
+      ],
+      "calib_deg": [
+        -96.61538461538461,
+        96.61538461538461
+      ],
+      "urdf_limit_rad": [
+        -1.74533,
+        1.5708
+      ],
+      "urdf_limit_deg": [
+        -100.00004285756798,
+        90.00021045914971
+      ],
+      "suggestion": "零位偏移 +5.2 deg -> offset=+0.0903"
+    },
+    {
+      "joint": "4",
+      "dataset_key": "wrist_flex.pos",
+      "unit": "deg",
+      "scale": 1.0,
+      "offset": 0.0,
+      "actual_deg": [
+        -102.76923076923077,
+        102.76923076923077
+      ],
+      "calib_deg": [
+        -102.68131868131869,
+        102.68131868131869
+      ],
+      "urdf_limit_rad": [
+        -1.65806,
+        1.65806
+      ],
+      "urdf_limit_deg": [
+        -94.99984017946127,
+        94.99984017946127
+      ],
+      "suggestion": "URDF 行程与实机不一致: 以实机范围为准"
+    }
+  ]
+}

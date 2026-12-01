@@ -1,0 +1,107 @@
+# ============================================================
+# SO-101 数据采集配置：把胶带放到架子上（关节绝对位置）
+# ------------------------------------------------------------
+# 用法：
+#   python record.py --config tape_to_shelf.yaml
+#
+# 本配置只录「关节绝对位置」：
+#   observation.state = 6 维关节角（度）
+#   action            = 6 维关节角（度，leader 当前绝对位置）
+# 不开启 ee 段，因此不会多写 observation.ee / action.ee 两列。
+# 如果之后想同时保留末端位姿列，把文末 ee 段改成 enabled: true 即可。
+# ============================================================
+
+# ---------------- Leader 主控臂 ----------------
+leader:
+  type: so101_leader              # 通信器类型（so101_leader / so100_leader）
+  port: COM9                      # 串口（Windows: COMx, Linux: /dev/ttyUSBx）
+  id: leader_arm_R12260614        # 设备标识，用于区分多个同类设备
+  use_degrees: true               # 角度单位使用度
+  num_read_retries: 2             # 电机读取失败重试次数
+
+# ---------------- Follower 从动臂 ----------------
+follower:
+  type: so101_follower            # 机器人类型（so101_follower / so100_follower）
+  port: COM10                     # 串口
+  id: follower_arm_R07260614      # 设备标识
+  disable_torque_on_disconnect: true   # 断开时自动关闭力矩（安全）
+  use_degrees: true
+  num_read_retries: 2
+  max_relative_target: null       # 安全限幅，null=不限；设为正数限制单步位移
+  # 位置环 PID 增益（写入 STS3215 电机）
+  position_p_coefficient: 16
+  position_i_coefficient: 0
+  position_d_coefficient: 32
+
+# ---------------- 摄像头 ----------------
+# key 名称会作为数据集中图像字段名
+cameras:
+  # Follower 臂上摄像头（腕视）
+  wrist:
+    type: opencv
+    index_or_path: 0             # 摄像头编号（lerobot-find-cameras opencv 查询）
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb              # rgb / bgr
+    rotation: 0                  # 0 / 90 / 180 / 270
+    warmup_s: 1                  # 连接后预热秒数
+    fourcc: MJPG                 # 视频格式编码（MJPG / YUYV），null=自动
+  # 外置顶视角摄像头（要看得到架子）
+  top:
+    type: opencv
+    index_or_path: 2
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb
+    rotation: 0
+    warmup_s: 1
+    fourcc: MJPG
+
+# ---------------- 数据集 ----------------
+dataset:
+  repo_id: local/so101_tape_to_shelf   # local/xxx 存本地；user/xxx 上传 Hub
+  # 任务描述会写进每一帧的 task 字段，训练/推理时必须使用同一句话
+  single_task: "put the tape on the shelf"
+  fps: 30                         # 采集帧率，需与摄像头/控制环匹配
+  episode_time_s: 60              # 单回合录制秒数（够完成抓取+放置+退回）
+  reset_time_s: 60                # 回合间复位秒数
+  num_episodes: 50                # 录制回合数（新任务建议 ≥20）
+  video: true                     # 编码为视频
+  push_to_hub: false              # 是否上传 HuggingFace Hub
+  root: ./datasets/tape_to_shelf  # 数据集根目录，null=默认 $HF_LEROBOT_HOME
+  streaming_encoding: true        # 流式编码（保存快，推荐开启）
+  encoder_threads: 2              # 编码线程数
+  num_image_writer_processes: 0   # 图像写入子进程数
+  num_image_writer_threads_per_camera: 4  # 每摄像头图像写入线程数
+
+# ---------------- 显示与可视化 ----------------
+display:
+  display_data: true              # 显示摄像头画面与遥测
+  display_mode: rerun             # rerun / foxglove
+  display_compressed_images: false # 显示压缩图像（节省带宽）
+  play_sounds: true               # 语音播报事件
+
+# ---------------- 末端数据（URDF 正运动学）----------------
+# 关节绝对位置数采：保持 enabled=false，只存 6 维关节列。
+# 需要同时保存末端位姿列时改为 true，并确认下面的 URDF / joints 映射与训练一致。
+ee:
+  enabled: false
+  urdf: ../process/joint_to_ee/SO101_sim/so101_new_calib_with_handeye.urdf  # 相对本文件
+  base_link: base
+  end_effector_link: jaw
+  pose_format: xyz_rot6d
+  quat_order: xyzw
+  joint_unit: deg
+  joints:
+    shoulder_pan.pos: "1"
+    shoulder_lift.pos: "2"
+    elbow_flex.pos: "3"
+    wrist_flex.pos: "4"
+    wrist_roll.pos: "5"
+  gripper:
+    dataset: gripper.pos
+    mode: norm
+    min: 0
+    max: 100

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>IK 后端对比报告</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       max-width: 1200px; margin: 40px auto; padding: 0 20px; color: #222; }
+h1 { border-bottom: 3px solid #333; padding-bottom: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { background: #f4f4f4; position: sticky; top: 0; }
+tr:hover { background: #f9f9f9; }
+td.speed { font-weight: bold; color: #0b7; }
+.meta { color: #666; font-size: 14px; line-height: 1.8; background: #f8f8f8;
+         padding: 15px 20px; border-radius: 6px; margin: 15px 0; }
+.note { background: #eef; border-left: 4px solid #35d; padding: 12px 18px; margin: 20px 0; }
+</style>
+</head>
+<body>
+<h1>IK 后端对比报告</h1>
+<div class="meta">
+  <b>数据集</b>: local/pickup_put_eval_ee_rot6d episode=0 (265 帧)<br>
+  <b>URDF</b>: so101_new_calib_with_handeye.urdf | <b>timeout</b>=0.05s |
+  <b>deadband</b>=0.0° | <b>max_step</b>=0.0°<br>
+  <b>生成时间</b>: 2026-11-11 11:34:10
+</div>
+<table>
+<thead><tr>
+  <th>后端</th><th>耗时ms</th><th>p95</th><th>位置mm</th><th>位置p95</th><th>姿态°</th>
+  <th>|Δq|°</th><th>|Δ²q|°</th><th>反转</th><th>静止方差°</th><th>静止峰峰°</th>
+  <th>fail</th><th>加速</th>
+</tr></thead>
+<tbody><tr><td><code>numpy</code></td><td>1.688</td><td>4.235</td><td>2.440</td><td>9.890</td><td>2.19</td><td>0.705</td><td>0.2486</td><td>310</td><td>4.418687638008123e-14</td><td>0.0</td><td>0</td><td class='speed'>1.0x</td></tr><tr><td><code>fibo-AUTO-Speed-ua--a10-pad5.0</code></td><td>0.725</td><td>0.284</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>2.3x</td></tr><tr><td><code>fibo-AUTO-Speed-ua+-a10-pad5.0</code></td><td>0.719</td><td>0.268</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>2.3x</td></tr><tr><td><code>fibo-AUTO-Speed-ua--a3-pad5.0</code></td><td>0.374</td><td>0.239</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>4.5x</td></tr><tr><td><code>fibo-AUTO-Speed-ua--a20-pad5.0</code></td><td>1.210</td><td>0.223</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>1.4x</td></tr><tr><td><code>fibo-TRAC_IK-Speed-ua--a10-pad5.0</code></td><td>0.121</td><td>0.200</td><td>101.317</td><td>194.114</td><td>23.78</td><td>0.000</td><td>0.0000</td><td>0</td><td>4.9127368839663175e-16</td><td>0.0</td><td>265</td><td class='speed'>13.9x</td></tr><tr><td><code>fibo-TRAC_IK-Distance-ua--a10-pad5.0</code></td><td>0.118</td><td>0.165</td><td>101.317</td><td>194.114</td><td>23.78</td><td>0.000</td><td>0.0000</td><td>0</td><td>4.9127368839663175e-16</td><td>0.0</td><td>265</td><td class='speed'>14.4x</td></tr><tr><td><code>fibo-TRAC_IK-Manip1-ua--a10-pad5.0</code></td><td>0.112</td><td>0.129</td><td>101.317</td><td>194.114</td><td>23.78</td><td>0.000</td><td>0.0000</td><td>0</td><td>4.9127368839663175e-16</td><td>0.0</td><td>265</td><td class='speed'>15.0x</td></tr><tr><td><code>fibo-MSDLS-Speed-ua--a3-pad5.0</code></td><td>0.280</td><td>0.271</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>6.0x</td></tr><tr><td><code>fibo-MSDLS-Speed-ua--a10-pad5.0</code></td><td>0.629</td><td>0.299</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>2.7x</td></tr><tr><td><code>fibo-MSDLS-Speed-ua--a30-pad5.0</code></td><td>1.626</td><td>0.295</td><td>1.975</td><td>0.008</td><td>0.33</td><td>0.735</td><td>0.2793</td><td>345</td><td>5.551115123125783e-14</td><td>0.0</td><td>10</td><td class='speed'>1.0x</td></tr><tr><td><code>fibo-MSDLS-Speed-ua--a10-pad5.0-pos</code></td><td>0.119</td><td>0.154</td><td>0.002</td><td>0.007</td><td>29.78</td><td>0.536</td><td>0.1323</td><td>238</td><td>1.2354561818028741e-13</td><td>0.0</td><td>0</td><td class='speed'>14.2x</td></tr></tbody>
+</table>
+<div class="note">
+  <p><b>列说明：</b> |Δq|=单帧关节变化量均值，|Δ²q|=关节加速度均值（越小越平滑），
+  反转=关节方向反转次数（抖动指标），静止方差=100 帧同目标下关节角输出标准差（越小越不抖）。</p>
+</div>
+</body>
+</html>

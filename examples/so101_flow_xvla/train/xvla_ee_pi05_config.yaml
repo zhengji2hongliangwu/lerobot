@@ -1,0 +1,148 @@
+# ============================================================================
+# X-VLA EE6D 预计算 chunk-delta 训练配置 · pi05/OpenPI 归一化对齐版
+# ============================================================================
+# 与 xvla_ee_chunk_delta_config.yaml 的唯一区别是「跑哪个入口」：
+#   入口 xvla_train_ee_pi05.py 会在导入后覆盖 3 个开关，使前后处理与 OpenPI 一致。
+#   本 yaml 保持原样即可（normalizer 仍为 IDENTITY，归一化由 ProcessorStep 完成）。
+#
+# 一、数据生成（与 chunk-delta 完全一致，只需一次）
+#   python xvla_make_chunk_delta_dataset.py \
+#     --src /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_trimmed_ee_rot6d \
+#     --dst /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_trimmed_ee_rot6d_chunk30_delta \
+#     --chunk-size 30
+#   python xvla_make_chunk_delta_dataset.py \
+#     --src /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_eval_trimmed_ee_rot6d \
+#     --dst /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_eval_trimmed_ee_rot6d_chunk30_delta \
+#     --chunk-size 30
+#
+# 二、公式（与 pi05 的 DeltaActions 一致）
+#   Δ[t, k, 0:3] = a_pos[t+k]   - s_pos[t]
+#   Δ[t, k, 3:9] = a_rot6d[t+k] - s_rot6d[t]
+#   Δ[t, k, 9]   = a_grip[t+k]                    (gripper 不 delta)
+#   推理：a[t+k] = Δ_pred[k] + s[t]
+#
+# 三、归一化（OpenPI 口径）
+#   训练时：
+#     · action 前 9 维： (Δ - mean) / (std + 1e-6)
+#     · action gripper： 保持 [0,1]（BCE 要求；pi05 会 z-score + MSE）
+#     · state：          (s - mean) / (std + 1e-6)
+#   损失权重：XYZ×1.0 / ROT×1.0（pi05 全维统一 MSE）
+#
+# 四、必须使用专用入口
+#   bash run_xvla_train_ee_pi05.sh
+#   注意：本配置的 job_name 与 chunk_delta 版本不同，避免产物混在一起。
+#
+# 五、产物
+#   <output_dir>/checkpoints/<step>/pretrained_model
+#   <output_dir>/checkpoints/best/pretrained_model     eval_loss 最优
+#   <output_dir>/checkpoints/best_model.json
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# 训练数据：预计算 chunk-delta 数据集（action = 300 维）
+# ---------------------------------------------------------------------------
+dataset:
+  repo_id: local/pickup_put_ee_rot6d_chunk30_delta
+  root: /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_trimmed_ee_rot6d_chunk30_delta
+  episodes: null
+  image_transforms:
+    enable: false
+  use_imagenet_stats: true
+  return_uint8: false
+  streaming: false
+  eval_split: 0.0
+
+# ---------------------------------------------------------------------------
+# 独立验证数据（同样是预计算 chunk-delta 数据集）
+# ---------------------------------------------------------------------------
+eval_dataset:
+  repo_id: local/pickup_put_eval_ee_rot6d_chunk30_delta
+  root: /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_eval_trimmed_ee_rot6d_chunk30_delta
+
+# ---------------------------------------------------------------------------
+# 域 ID：单臂 EE 控制，取 Bridge(0)
+# ---------------------------------------------------------------------------
+domain_id: 0
+
+# ---------------------------------------------------------------------------
+# 相机键重命名
+# ---------------------------------------------------------------------------
+rename_map:
+  observation.images.top: observation.images.image
+  observation.images.wrist: observation.images.image2
+
+# ---------------------------------------------------------------------------
+# 策略模型
+# ---------------------------------------------------------------------------
+policy:
+  path: lerobot/xvla-base
+  action_mode: ee6d
+  max_action_dim: 20
+  max_state_dim: 20
+  # 必须与数据集生成时的 --chunk-size 一致（入口会校验）
+  chunk_size: 30
+  n_action_steps: 30
+  num_denoising_steps: 10
+  dtype: bfloat16
+  device: cuda
+  use_proprio: true
+  resize_imgs_with_padding: [224, 224]
+  num_image_views: 3
+  empty_cameras: 0
+
+  # 官方 normalizer 保持 IDENTITY：
+  #   · action / state 的归一化由 ChunkDeltaNormStep 完成（含 state z-score）；
+  #   · 后处理 absolute = Δ + s[t] 用的是预处理阶段缓存的「原始 state」。
+  normalization_mapping: '{"VISUAL":"IDENTITY","STATE":"IDENTITY","ACTION":"IDENTITY"}'
+
+  # ---- Phase II 微调策略 ----
+  freeze_vision_encoder: false
+  freeze_language_encoder: false
+  train_policy_transformer: true
+  train_soft_prompts: true
+
+  # ---- 优化器 / 调度器 ----
+  optimizer_lr: 1.0e-4
+  optimizer_weight_decay: 1.0e-4
+  optimizer_grad_clip_norm: 10.0
+  scheduler_warmup_steps: 1000
+  scheduler_decay_steps: 5000
+  scheduler_decay_lr: 2.5e-6
+
+  push_to_hub: false
+
+# ---------------------------------------------------------------------------
+# 输出与任务
+# ---------------------------------------------------------------------------
+output_dir: null
+job_name: xvla_pickup_put_ee_pi05
+
+# ---------------------------------------------------------------------------
+# 训练通用参数
+# ---------------------------------------------------------------------------
+seed: 42
+resume: false
+cudnn_deterministic: false
+
+batch_size: 16
+num_workers: 4
+prefetch_factor: 2
+persistent_workers: true
+
+steps: 5000
+log_freq: 10
+# > 0 才会触发 best 保存
+eval_steps: 10
+max_eval_samples: 100
+save_checkpoint: true
+save_freq: 1000
+
+use_policy_training_preset: true
+
+# ---------------------------------------------------------------------------
+# 日志
+# ---------------------------------------------------------------------------
+wandb:
+  enable: true
+  project: xvla
+  mode: online

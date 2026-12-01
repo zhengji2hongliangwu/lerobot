@@ -1,0 +1,180 @@
+# ============================================================================
+# X-VLA 末端位姿（EE6D）训练配置 —— 对齐论文 Phase I 数据格式 + Phase II 微调配方
+# ============================================================================
+# 用途：用 SO-101 末端位姿数据（xyz + rot6d + gripper）微调 lerobot/xvla-base。
+#
+# 一、数据格式（与 X-VLA 论文 / 官方仓库单臂 EE6D 完全一致）
+#   单臂动作 10 维：[x, y, z, rot6d(6), gripper(1)]
+#   X-VLA 预训练用 20 维统一动作空间：单臂占 [0:10]，[10:20] 补零
+#   （官方 datasets/domain_handler/simulations.py：right = np.zeros_like(left)，再拼成 20 维）
+#   → 这里 action_mode=ee6d：模型输入/输出/损失都是 20 维，前 10 维即真实单臂动作。
+#     训练时 _prepare_action_targets 自动 10→20 零填充，数据集无需改动。
+#   gripper ∈ [0,1]（0=闭合，1=张开），损失在 idx 9/19 用 BCE（与官方一致）。
+#   动作为绝对位姿（非 delta），与官方 Bridge / LIBERO 等 EE 域一致。
+#   注：本数据集 rot6d 按"两列连续"存（R00,R10,R20,R01,R11,R21），官方
+#   quat_to_rotate6d 按"行交错"存（R00,R01,R10,R11,R20,R21）——两者是同一个
+#   6D 旋转的通道顺序差异。训练与 so101_kin / my_infer 部署端保持一致，
+#   微调会把这组通道映射一起学进去；若要求与预训练完全同序，可在数据转换端改序。
+#
+# 二、训练阶段（与论文两阶段对齐）
+#   · Phase I（预训练）数据格式：EE6D 20 维绝对动作 + 20 维 proprio + 3 路视角
+#     + 224 输入 + 10 步 flow-matching 去噪 + 30 步动作块
+#     （30Hz 数据下 30 步 = 1s 未来窗口，与官方 LIBERO/Calvin handler 的 qdur=1s 一致）。
+#   · Phase II（后训练/域适配）：不冻结 VLM，VLM 走 1/10 学习率（XVLAAdamW 预设
+#     自动生效），policy transformer + soft prompts 全量训练；
+#     soft prompt 复用预训练中最接近的域 domain_id=0（Bridge，单臂 EE 控制）。
+#     若要严格复现论文 Phase II 的"只训 soft prompt、冻结主干"：
+#       freeze_vision_encoder: true
+#       freeze_language_encoder: true
+#       train_policy_transformer: false
+#     此时仅 soft prompts 可训练。
+#
+# 三、用法（配套 xvla_train_best.py：训练中途保存 eval_loss 最优模型）
+#   bash run_xvla_train_ee.sh                                     # 默认本配置
+#   bash run_xvla_train_ee.sh --steps=100 --batch_size=1          # 临时覆盖任意 CLI 参数
+#   python xvla_train_best.py --config_path ./xvla_ee_config.yaml # 等价的手动入口
+#   # 只要普通训练（不存 best）：
+#   python xvla_train_eval_split.py --config_path ./xvla_ee_config.yaml
+#
+# 保存产物（两条线互不影响）：
+#   <output_dir>/checkpoints/<step>/pretrained_model  按 save_freq 周期保存
+#   <output_dir>/checkpoints/best/pretrained_model    eval_loss 刷新最低时立即保存
+#   <output_dir>/checkpoints/best_model.json          记录 best step / eval_loss
+#   best 的触发条件是下方 eval_steps > 0（本配置已配好独立 eval_dataset）。
+#
+# 变体：pi0/pi05 风格的 delta 动作训练见 xvla_ee_delta_config.yaml +
+#       run_xvla_train_ee_delta.sh（数据与损失相同，只把动作换成相对当前 state 的偏差）。
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# 训练数据（SO-101 末端位姿，21 episodes / 5397 frames / 30fps）
+# - action:            10 维 [arm.pos.xyz, arm.rot6d(6), arm.gripper_norm]
+# - observation.state: 10 维，同上（末端位姿本体感知）
+# - 相机：              2 路 observation.images.top / observation.images.wrist（480x640）
+# ---------------------------------------------------------------------------
+dataset:
+  repo_id: local/pickup_put_ee_rot6d
+  root: /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_trimmed_ee_rot6d
+  episodes: null
+  image_transforms:
+    enable: false
+  use_imagenet_stats: true
+  return_uint8: false
+  streaming: false
+  # 独立 eval_dataset 已配置，这里保持 0.0（会被忽略）
+  eval_split: 0.0
+
+# ---------------------------------------------------------------------------
+# 独立验证数据（由 xvla_train_eval_split.py 的 make_train_eval_datasets patch 使用）
+# 5 episodes / 1193 frames / 30fps，格式与训练集完全一致
+# ---------------------------------------------------------------------------
+eval_dataset:
+  repo_id: local/pickup_put_eval_ee_rot6d
+  root: /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_eval_trimmed_ee_rot6d
+
+# ---------------------------------------------------------------------------
+# 域 ID（soft prompt 行）
+# ---------------------------------------------------------------------------
+# 预训练占用：0=Bridge 1=RT1 2=Calvin 3=LIBERO 4=WidowX-air 5=AIR-AGILEX-HQ
+#            6=RoboTwin2 7=RoboCasa-human 8=VLABench 9=AGIBOT-challenge 10=AIR-AGILEX 18=AIRBOT
+# 我们的数据是"单臂 + 绝对末端位姿"，与 Bridge(0) 同构，因此取 0。
+# 训练时由 XVLAAddDomainIdProcessorStep 注入，且会写入 checkpoint 的预处理器。
+domain_id: 0
+
+# ---------------------------------------------------------------------------
+# 相机键重命名（数据集键 → xvla-base 期望键）
+# 缺失的第 3 路 observation.images.image3 由 _prepare_images 自动补零占位。
+# ---------------------------------------------------------------------------
+rename_map:
+  observation.images.top: observation.images.image
+  observation.images.wrist: observation.images.image2
+
+# ---------------------------------------------------------------------------
+# 策略模型（X-VLA）
+# ---------------------------------------------------------------------------
+policy:
+  path: lerobot/xvla-base
+  # 关键：末端位姿动作空间。固定 20 维（单臂前 10 维 + 后 10 维补零），
+  # 损失：xyz MSE×500 + rot6d MSE×10 + gripper BCE（对应 gripper_idx=(9,19)）。
+  action_mode: ee6d
+  max_action_dim: 20
+  max_state_dim: 20
+  # 与预训练一致的时序配置：30 步动作块 / 30 步执行 / 10 次去噪
+  chunk_size: 30
+  n_action_steps: 30
+  num_denoising_steps: 10
+  dtype: bfloat16
+  device: cuda
+  use_proprio: true
+  resize_imgs_with_padding: [224, 224]
+  num_image_views: 3
+  empty_cameras: 0
+
+  # 关键：动作归一化必须关闭！
+  # xvla-base 的 config.json 里 ACTION=MEAN_STD，而 ee6d 的损失按物理量纲设计
+  # （xyz 米、rot6d、gripper∈[0,1] 走 BCE），z-score 会把 gripper 打出 [0,1]，
+  # 使 BCE 失效。官方训练管线也不做动作归一化，这里显式覆盖为 IDENTITY。
+  # 注意：yaml 里的 dict 会被入口脚本展开成无效 CLI（draccus 不支持 dict 点号参数），
+  # 因此这里写成 JSON 字符串，由 draccus 解析成 dict。
+  normalization_mapping: '{"VISUAL":"IDENTITY","STATE":"IDENTITY","ACTION":"IDENTITY"}'
+
+  # ---- Phase II 微调策略：不冻结 VLM，全量微调（论文推荐）----
+  freeze_vision_encoder: false
+  freeze_language_encoder: false
+  train_policy_transformer: true
+  train_soft_prompts: true
+
+  # ---- 优化器 / 调度器（与 xvla-base 预训练配置一致）----
+  # 说明：beta=(0.9,0.95) 是 list 字段，yaml 的 policy 块无法覆盖（入口会跳过 list），
+  # 直接沿用 checkpoint 里的 (0.9,0.95)；resize_imgs_with_padding 同理沿用 [224,224]。
+  optimizer_lr: 1.0e-4
+  optimizer_weight_decay: 1.0e-4
+  optimizer_grad_clip_norm: 10.0
+  # warmup 保持官方 1000 步；decay 设成与总步数一致（20000），
+  # 否则框架会在 steps < decay_steps 时自动按比例压缩 warmup。
+  scheduler_warmup_steps: 1000
+  scheduler_decay_steps: 20000
+  scheduler_decay_lr: 2.5e-6
+
+  push_to_hub: false
+
+# ---------------------------------------------------------------------------
+# 输出与任务
+# ---------------------------------------------------------------------------
+output_dir: null
+job_name: xvla_pickup_put_ee
+
+# ---------------------------------------------------------------------------
+# 训练通用参数
+# ---------------------------------------------------------------------------
+seed: 42
+resume: false
+cudnn_deterministic: false
+
+# 官方 Phase II 默认 batch=16；显存不足时降到 8/4，充足可上调
+batch_size: 16
+num_workers: 4
+prefetch_factor: 2
+persistent_workers: true
+
+# 官方 docs 推荐 >= 20000 步
+steps: 5000
+log_freq: 10
+# 离线 eval（用上面的独立 eval_dataset）。
+# 必须 > 0：xvla_train_best.py 靠它触发 best 保存（每次 eval_loss 刷新最低就落盘）。
+# 20k 步 / 500 = 共 40 次评估；评估集只取 max_eval_samples 帧，开销可控。
+eval_steps: 10
+max_eval_samples: 100
+save_checkpoint: true
+# 周期 checkpoint 间隔（与 best 无关，best 由 eval 独立触发）
+save_freq: 1000
+
+use_policy_training_preset: true
+
+# ---------------------------------------------------------------------------
+# 日志（启动脚本会传 --wandb.backend=swanlab；无外网时把 mode 改成 offline）
+# ---------------------------------------------------------------------------
+wandb:
+  enable: true
+  project: xvla
+  mode: online

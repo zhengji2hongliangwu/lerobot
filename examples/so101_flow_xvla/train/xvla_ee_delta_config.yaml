@@ -1,0 +1,162 @@
+# ============================================================================
+# X-VLA 末端位姿（EE6D）delta-action 训练配置 —— pi0/pi05 风格（chunk-relative）
+# ============================================================================
+# 用法：
+#   bash run_xvla_train_ee_delta.sh
+#   python xvla_train_ee_delta.py --config_path ./xvla_ee_delta_config.yaml
+#   （必须用 delta 入口；普通入口会把数据当绝对动作训练）
+#
+# 一、delta 公式（与 OpenPI/pi05 的 DeltaActions 一致，在加载时按 chunk 计算）
+#   给定当前帧 t 的 state s[t]、绝对动作块 a[t..t+K-1]（K=chunk_size=30）：
+#     Δ[t, k, 0:3] = a_pos[t+k]   - s_pos[t]        k = 0..K-1
+#     Δ[t, k, 3:9] = a_rot6d[t+k] - s_rot6d[t]
+#     Δ[t, k, 9]   = a_grip[t+k]                    (gripper 不 delta)
+#   推理时： a[t+k] = Δ_pred[k] + s[t]（由 checkpoint 里的
+#   AbsoluteActionsProcessorStep 自动完成）。
+#
+#   注意：是减「同一个当前 state s[t]」，不是减各自的 s[t+k]。
+#   因此不能把 delta 离线写进 parquet：
+#     per-row 只能得到 Δ[t]=a[t]-s[t]，堆成 chunk 后是
+#     [a[t]-s[t], a[t+1]-s[t+1], ...]，与上式不等价，会丢掉未来运动，
+#     推理还原也会错位。xvla_make_delta_dataset.py 生成的是这种 per-step
+#     残差数据集，只用于统计/分析，不能用于本配置。
+#
+# 二、数据格式（与论文 Phase I 单臂 EE6D 对齐）
+#   单臂动作 10 维：[x, y, z, rot6d(6), gripper(1)]
+#   20 维统一动作空间：单臂占 [0:10]，[10:20] 补零（框架自动补）。
+#   rot6d 顺序：两列连续 [R00,R10,R20,R01,R11,R21]，与 so101_kin / my_infer 一致。
+#
+# 三、训练阶段（对齐论文）
+#   Phase I 数据格式：EE6D 20 维 + 20 维 proprio + 3 路视角 + 224 + 10 步去噪 + 30 步块
+#   Phase II 微调：不冻结 VLM（VLM 1/10 LR，预设自动生效）+ 全量训练；
+#                  soft prompt 复用 domain_id=0（Bridge，单臂 EE 控制）。
+#   严格复现"只训 soft prompt、冻结主干"：把 freeze_* 改 true、train_policy_transformer 改 false。
+#
+# 四、归一化
+#   仍用 IDENTITY：ee6d 的损失权重（xyz×500 / rot×10 / BCE）按物理量纲标定。
+#   即使想用 delta 统计量，也不能直接 z-score——位置损失会被放大 2~3 个数量级，
+#   且 gripper 会被移出 [0,1]。delta 的统计量可用
+#   xvla_make_delta_dataset.py --stats-only 查看（仅参考）。
+#
+# 五、保存产物（best 由 eval_loss 刷新触发，与 save_freq 无关）
+#   <output_dir>/checkpoints/<step>/pretrained_model   周期保存
+#   <output_dir>/checkpoints/best/pretrained_model     eval_loss 最优
+#   <output_dir>/checkpoints/best_model.json
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# 训练数据：绝对动作数据集（delta 在加载时按 chunk 计算）
+# （21 episodes / 5397 frames / 30fps）
+# ---------------------------------------------------------------------------
+dataset:
+  repo_id: local/pickup_put_ee_rot6d
+  root: /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_trimmed_ee_rot6d
+  episodes: null
+  image_transforms:
+    enable: false
+  use_imagenet_stats: true
+  return_uint8: false
+  streaming: false
+  eval_split: 0.0
+
+# ---------------------------------------------------------------------------
+# 独立验证数据：绝对动作数据集（5 episodes / 1193 frames）
+# ---------------------------------------------------------------------------
+eval_dataset:
+  repo_id: local/pickup_put_eval_ee_rot6d
+  root: /mnt/data2/jizheng/datasets/ee_datasets/pickup_put_eval_trimmed_ee_rot6d
+
+# ---------------------------------------------------------------------------
+# 域 ID：动作虽为 delta，但本体/相机/控制方式仍是单臂 EE，最接近 Bridge(0)
+# ---------------------------------------------------------------------------
+domain_id: 0
+
+# ---------------------------------------------------------------------------
+# 相机键重命名（数据集键 → xvla-base 期望键）
+# ---------------------------------------------------------------------------
+rename_map:
+  observation.images.top: observation.images.image
+  observation.images.wrist: observation.images.image2
+
+# ---------------------------------------------------------------------------
+# 策略模型（X-VLA）
+# ---------------------------------------------------------------------------
+policy:
+  path: lerobot/xvla-base
+  # 与绝对动作版本一致：ee6d（20 维，单臂 10 + 补零 10）
+  # 损失：xyz MSE×500 + rot6d MSE×10 + gripper BCE（idx 9/19）
+  action_mode: ee6d
+  max_action_dim: 20
+  max_state_dim: 20
+  chunk_size: 30
+  n_action_steps: 30
+  num_denoising_steps: 10
+  dtype: bfloat16
+  device: cuda
+  use_proprio: true
+  resize_imgs_with_padding: [224, 224]
+  num_image_views: 3
+  empty_cameras: 0
+
+  # 关键：delta 训练也必须关闭动作归一化。
+  # · gripper 要保持 [0,1] 才能算 BCE；
+  # · xvla-base config.json 默认 ACTION=MEAN_STD，会把动作 z-score 化，破坏上面两点。
+  # yaml 的 dict 会被入口展开成 draccus 不支持的 CLI，因此写成 JSON 字符串。
+  normalization_mapping: '{"VISUAL":"IDENTITY","STATE":"IDENTITY","ACTION":"IDENTITY"}'
+
+  # ---- Phase II 微调策略：不冻结 VLM，全量微调 ----
+  freeze_vision_encoder: false
+  freeze_language_encoder: false
+  train_policy_transformer: true
+  train_soft_prompts: true
+
+  # ---- 优化器 / 调度器（与 xvla-base 预训练配置一致）----
+  # beta=(0.9,0.95) 与 resize_imgs_with_padding 是 list 字段，policy 块无法覆盖，
+  # 直接沿用 checkpoint 里的值。
+  optimizer_lr: 1.0e-4
+  optimizer_weight_decay: 1.0e-4
+  optimizer_grad_clip_norm: 10.0
+  scheduler_warmup_steps: 1000
+  # 与总步数一致（5000），避免框架自动压缩 warmup
+  scheduler_decay_steps: 5000
+  scheduler_decay_lr: 2.5e-6
+
+  push_to_hub: false
+
+# ---------------------------------------------------------------------------
+# 输出与任务
+# ---------------------------------------------------------------------------
+output_dir: null
+job_name: xvla_pickup_put_ee_delta
+
+# ---------------------------------------------------------------------------
+# 训练通用参数
+# ---------------------------------------------------------------------------
+seed: 42
+resume: false
+cudnn_deterministic: false
+
+# 官方 Phase II 默认 batch=16；显存不足时降到 8/4，充足可上调
+batch_size: 16
+num_workers: 4
+prefetch_factor: 2
+persistent_workers: true
+
+steps: 5000
+log_freq: 10
+# 离线 eval（独立 eval_dataset）；> 0 才会触发 best 保存
+eval_steps: 10
+max_eval_samples: 100
+save_checkpoint: true
+# 周期 checkpoint 间隔（best 由 eval 独立触发）
+save_freq: 1000
+
+use_policy_training_preset: true
+
+# ---------------------------------------------------------------------------
+# 日志（启动脚本会传 --wandb.backend=swanlab；无外网时把 mode 改成 offline）
+# ---------------------------------------------------------------------------
+wandb:
+  enable: true
+  project: xvla
+  mode: online

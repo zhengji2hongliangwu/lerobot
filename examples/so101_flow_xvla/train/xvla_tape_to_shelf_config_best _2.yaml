@@ -1,0 +1,174 @@
+# ============================================================================
+# X-VLA 训练配置（tape_to_shelf_trimmed，保存 eval_loss 最低模型专用）
+# ============================================================================
+# 用法：
+#   CONFIG_PATH="./xvla_tape_to_shelf_config_best _2.yaml" bash run_xvla_tape_to_shelf_ddp.sh
+#
+# 说明：
+#   · 本 yaml 参照 xvla_demo_config_best.yaml，仅替换数据集路径 / job_name / 评估方式，
+#     其余训练超参与 best 保存逻辑保持一致（配套 xvla_train_best.py 使用）。
+#   · 保存分两条互相独立的线：
+#       1) 周期保存：按 save_freq 保存到 checkpoints/step_N/，并刷新 last（框架原逻辑）；
+#       2) best 保存：每当 eval_loss 刷新历史最低，就在那一步立刻把当前模型独立落盘到
+#          checkpoints/best/（覆盖式，只保留最优那一份），并写 best_model.json。
+#   · tape_to_shelf_trimmed_2 没有独立验证集，这里改用同源 episode 切分（eval_split），
+#     112 条 -> 109 训练 / 3 验证。
+
+# ---------------------------------------------------------------------------
+# 数据集（本地 SO-101 follower，112 episodes / 34420 frames / 30fps）
+# ---------------------------------------------------------------------------
+# - action:        6 维（shoulder_pan/lift, elbow, wrist_flex/roll, gripper）
+# - state:         6 维（同上）
+# - 相机：          2 路（observation.images.top / observation.images.wrist，480x640 视频）
+# - 数据集格式：     LeRobot v3.0，root 直接指向含 meta/data/videos 的目录
+# ---------------------------------------------------------------------------
+dataset:
+  # 仅作 Hub/cache 标识，root 已显式指定时不会触发下载
+  repo_id: local/tape_to_shelf_2
+  # 本地数据集根目录（含 meta/ data/ videos/ 的目录本身）
+  root: /mnt/data2/jizheng/datasets/tape_to_shelf_trimmed_2
+  # 只取部分 episode 加快跑通速度；全量训练时设为 null
+  episodes: null
+  # 图像增强（默认关闭）
+  image_transforms:
+    enable: false
+  # 图像是否使用 ImageNet 均值/方差归一化
+  use_imagenet_stats: true
+  # 返回 uint8 降低 DataLoader 开销
+  return_uint8: false
+  # 流式训练（本地数据已落盘，保持 false）
+  streaming: false
+  # 同源评估留出比例（每个 task 最后 ceil(n*ratio) 个 episode 作验证集）
+  # 本数据集无独立 eval 集，因此必须 > 0 才能开启 eval_steps（best 保存依赖 eval）。
+  # 112 episodes -> ceil(112*0.02)=3 条验证，109 条训练。
+  eval_split: 0.02
+
+# ---------------------------------------------------------------------------
+# 域 ID（X-VLA 跨本体核心，必须配置！）
+# ---------------------------------------------------------------------------
+# domain_id 决定 soft_prompt_hub 查表时取哪一行 prompt——不同 domain 对应不同
+# 机器人本体/数据域的预训练 soft prompt。复用预训练中最像你机器人的那个 ID
+# 才能让跨本体能力生效；不配就走预训练默认值 0（=Bridge，末端执行器控制），
+# 对 SO-101 单臂关节控制并不贴切。
+#
+# 预训练已占用 ID（来自 docs/source/xvla.mdx）：
+#   0=Bridge  1=RT1  2=Calvin  3=LIBERO  4=WidowX-air  5=AIR-AGILEX-HQ
+#   6=RoboTwin2  7=RoboCasa-human  8=VLABench  9=AGIBOT-challenge
+#   10=AIR-AGILEX  18=AIRBOT
+#
+# 对 SO-101 单臂 + 关节空间控制，最像的是 AIRBOT(18)；
+# 想自己从头训一组新 prompt 也可挑 11~17/19~29 这些未占用槽位。
+domain_id: 0
+
+# ---------------------------------------------------------------------------
+# 相机键重命名（关键！）
+# ---------------------------------------------------------------------------
+# 数据集的相机键是 observation.images.top / observation.images.wrist，
+# 而 lerobot/xvla-base 的 config.json 写死了期望 observation.images.image /
+# image2 / image3。
+# rename_map 把数据集键映射到 policy 期望键，仅重命名 observation（图像/state），
+# 不影响 action。映射后缺失的 image3 由 _prepare_images 自动补零占位。
+# action / observation.state 的键名与 policy 期望一致，无需在此映射。
+rename_map:
+  observation.images.top: observation.images.image
+  observation.images.wrist: observation.images.image2
+
+# ---------------------------------------------------------------------------
+# 策略模型（X-VLA）
+# ---------------------------------------------------------------------------
+policy:
+  # 从预训练 checkpoint 微调；从头训练请改为 null 并自行提供 florence_config
+  path: lerobot/xvla-base
+  # 动作空间：auto 会根据数据集自动推断真实动作维度（推荐用于新机器人）
+  action_mode: auto
+  # 模型输出动作维度，需与预训练权重保持一致（本数据集为 6 维，<=20 即可）
+  max_action_dim: 20
+  # 状态维度（本数据集为 6 维，<=20 即可）
+  max_state_dim: 20
+  # 预测动作块长度 / 实际执行步数
+  chunk_size: 32
+  n_action_steps: 32
+  # 精度：bfloat16 可显著降低显存占用
+  dtype: bfloat16
+  # 设备
+  device: cuda
+  # 是否使用本体感知状态
+  use_proprio: true
+  # 图像统一 resize 到 224x224（与预训练一致）
+  resize_imgs_with_padding: [224, 224]
+  # 相机视角数量：与 lerobot/xvla-base 预训练一致（3 路）
+  # 实际视角数取 max(num_image_views, 数据集相机数 + empty_cameras)。
+  # 数据集有 2 个相机，缺失的 image3 由 _prepare_images 自动补零占位，
+  # 因此 empty_cameras 保持 0 即可（设 1 也只会得到 max(3, 3) = 3，无额外收益）
+  num_image_views: 3
+  empty_cameras: 0
+  # 域 ID：真实机器人数据，由 XVLAAddDomainIdProcessorStep 自动注入
+
+  # ---- 微调策略（Phase II 适配推荐：不冻结 VLM，全量微调）----
+  freeze_vision_encoder: false
+  freeze_language_encoder: false
+  train_policy_transformer: true
+  train_soft_prompts: true
+
+  # ---- 优化器 / 调度器（策略内置预设，use_policy_training_preset=true 时生效）----
+  # 调度器必须与 steps 对齐：decay_steps 远大于 steps 时学习率几乎不衰减，
+  # 末尾停在高峰值会明显掉点。这里按 2500 步的余弦/线性衰减配置。
+  optimizer_lr: 1.0e-4
+  scheduler_warmup_steps: 250
+  scheduler_decay_steps: 3000
+
+  # 是否推送到 Hub
+  push_to_hub: false
+
+# ---------------------------------------------------------------------------
+# 输出与任务
+# ---------------------------------------------------------------------------
+# null 则自动生成 outputs/train/YYYY-MM-DD/HH-MM-SS_<job_name>
+output_dir: null
+job_name: xvla_tape_to_shelf_2_best
+
+# ---------------------------------------------------------------------------
+# 训练通用参数
+# ---------------------------------------------------------------------------
+seed: 42
+resume: false
+cudnn_deterministic: false
+
+# 每张 GPU 的 batch size（显存不足时调小）
+batch_size: 32
+# 本机 224 核，视频解码（2 路 480x640）容易成为瓶颈：每卡 8 worker + 预取 4
+num_workers: 8
+prefetch_factor: 4
+persistent_workers: true
+
+# 训练步数。112 episodes / 34420 frames，batch=32x2 卡时约 538 步/epoch：
+#   2500 步 ≈ 4.6 epoch（推荐，收敛已足够）
+#   2000 步 ≈ 3.7 epoch（更快，略有掉点风险）
+steps: 2500
+log_freq: 100
+# 离线评估间隔（0 = 关闭）。同源切分场景下需 dataset.eval_split > 0
+# 250 步评估一次：2500 步共 10 次 eval，足够触发 best，又不拖慢训练
+eval_steps: 250
+max_eval_samples: 60
+save_checkpoint: true
+# 周期保存间隔；单个 checkpoint 约 5GB（含 optimizer state），
+# 从 500 调到 1250 可省掉约 35GB 写入和多次落盘停顿
+save_freq: 1250
+
+# 使用策略内置的训练预设（自动覆盖全局 optimizer / scheduler）
+use_policy_training_preset: true
+
+# ---------------------------------------------------------------------------
+# WandB 日志（新仓库内置支持）
+# ---------------------------------------------------------------------------
+wandb:
+  enable: true
+  project: xvla
+  # entity: null
+  # notes: null
+  # run_id: null
+  # online | offline | disabled（无外网/未登录时用 offline）
+  # 注意：此处会覆盖 WANDB_MODE 环境变量，key 未配置时必须用 offline
+  mode: online
+  # add_tags: true
+  # disable_artifact: false

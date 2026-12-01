@@ -1,0 +1,3813 @@
+{
+  "dataset_path": "C:\\fibo\\so101\\lerobot-0.6.1\\my_record\\datasets\\pickup_demo",
+  "codebase_version": "v3.0",
+  "generated_at": "2026-10-10T11:07:03",
+  "fps": 30,
+  "video_keys": [
+    "observation.images.wrist",
+    "observation.images.top"
+  ],
+  "total_episodes": 54,
+  "summary": {
+    "verdict_counts": {
+      "good": 28,
+      "marginal": 26,
+      "bad": 0
+    },
+    "suitable_episodes": 54,
+    "unsuitable_episodes": 0,
+    "total_decoded_frames": 49334,
+    "total_missing_frames": 0
+  },
+  "thresholds": {
+    "dark_luma": 30.0,
+    "bright_luma": 225.0,
+    "blur_laplacian_var": 150.0,
+    "low_contrast_std": 12.0,
+    "frozen_interframe_diff": 1.0,
+    "low_motion_interframe_diff": 1.5,
+    "severe_ratio": 0.5,
+    "minor_ratio": 0.2,
+    "frozen_minor_ratio": 0.6,
+    "frozen_severe_ratio": 0.85,
+    "analysis_scale": 0.5
+  },
+  "episodes": [
+    {
+      "episode_index": 0,
+      "task": "这是一个任务",
+      "length_frames": 532,
+      "duration_s": 17.733,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 532,
+          "decoded_frames": 532,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.83,
+            "min": 87.43,
+            "max": 136.76
+          },
+          "contrast_luma_std_mean": 55.23,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 370.2,
+            "p10": 165.77,
+            "median": 252.13,
+            "p90": 642.86
+          },
+          "blurry_frame_ratio": 0.0564,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.654,
+            "median_interframe_diff": 2.607,
+            "frozen_frame_ratio": 0.2881
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 532,
+          "decoded_frames": 532,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.12,
+            "min": 73.97,
+            "max": 136.9
+          },
+          "contrast_luma_std_mean": 54.89,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 572.57,
+            "p10": 221.9,
+            "median": 576.79,
+            "p90": 953.13
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.632,
+            "median_interframe_diff": 1.674,
+            "frozen_frame_ratio": 0.2806
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 1,
+      "task": "这是一个任务",
+      "length_frames": 469,
+      "duration_s": 15.633,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 469,
+          "decoded_frames": 469,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.48,
+            "min": 94.48,
+            "max": 127.13
+          },
+          "contrast_luma_std_mean": 57.37,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 409.6,
+            "p10": 163.69,
+            "median": 324.36,
+            "p90": 745.85
+          },
+          "blurry_frame_ratio": 0.0576,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 4.184,
+            "median_interframe_diff": 3.871,
+            "frozen_frame_ratio": 0.0641
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 469,
+          "decoded_frames": 469,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 113.28,
+            "min": 63.31,
+            "max": 135.59
+          },
+          "contrast_luma_std_mean": 53.54,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 686.91,
+            "p10": 216.63,
+            "median": 680.84,
+            "p90": 1219.72
+          },
+          "blurry_frame_ratio": 0.0043,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.031,
+            "median_interframe_diff": 1.819,
+            "frozen_frame_ratio": 0.2222
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 2,
+      "task": "这是一个任务",
+      "length_frames": 413,
+      "duration_s": 13.767,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 413,
+          "decoded_frames": 413,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 110.16,
+            "min": 94.59,
+            "max": 122.1
+          },
+          "contrast_luma_std_mean": 59.9,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 406.49,
+            "p10": 153.32,
+            "median": 380.46,
+            "p90": 680.58
+          },
+          "blurry_frame_ratio": 0.0847,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 5.118,
+            "median_interframe_diff": 4.768,
+            "frozen_frame_ratio": 0.0607
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 413,
+          "decoded_frames": 413,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.14,
+            "min": 64.27,
+            "max": 136.9
+          },
+          "contrast_luma_std_mean": 49.7,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 576.76,
+            "p10": 248.84,
+            "median": 584.6,
+            "p90": 921.92
+          },
+          "blurry_frame_ratio": 0.0048,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.431,
+            "median_interframe_diff": 1.746,
+            "frozen_frame_ratio": 0.2621
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 3,
+      "task": "这是一个任务",
+      "length_frames": 312,
+      "duration_s": 10.4,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 312,
+          "decoded_frames": 312,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 108.57,
+            "min": 95.17,
+            "max": 122.97
+          },
+          "contrast_luma_std_mean": 62.25,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 543.57,
+            "p10": 360.72,
+            "median": 437.67,
+            "p90": 892.88
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.451,
+            "median_interframe_diff": 1.998,
+            "frozen_frame_ratio": 0.3344
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 312,
+          "decoded_frames": 312,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.45,
+            "min": 104.94,
+            "max": 134.0
+          },
+          "contrast_luma_std_mean": 47.36,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 472.87,
+            "p10": 233.02,
+            "median": 520.92,
+            "p90": 711.47
+          },
+          "blurry_frame_ratio": 0.0096,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.87,
+            "median_interframe_diff": 1.14,
+            "frozen_frame_ratio": 0.4051
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 4,
+      "task": "这是一个任务",
+      "length_frames": 450,
+      "duration_s": 15.0,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.497)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 450,
+          "decoded_frames": 450,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 119.2,
+            "min": 95.73,
+            "max": 132.06
+          },
+          "contrast_luma_std_mean": 56.81,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 450.42,
+            "p10": 262.62,
+            "median": 318.61,
+            "p90": 743.06
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.928,
+            "median_interframe_diff": 1.822,
+            "frozen_frame_ratio": 0.3808
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 450,
+          "decoded_frames": 450,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.14,
+            "min": 87.23,
+            "max": 134.76
+          },
+          "contrast_luma_std_mean": 48.05,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 513.23,
+            "p10": 250.61,
+            "median": 550.57,
+            "p90": 730.54
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.497,
+            "median_interframe_diff": 1.062,
+            "frozen_frame_ratio": 0.4566
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.497)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 5,
+      "task": "这是一个任务",
+      "length_frames": 398,
+      "duration_s": 13.267,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 398,
+          "decoded_frames": 398,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.95,
+            "min": 90.12,
+            "max": 130.72
+          },
+          "contrast_luma_std_mean": 61.64,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 509.98,
+            "p10": 218.7,
+            "median": 607.31,
+            "p90": 629.07
+          },
+          "blurry_frame_ratio": 0.0377,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.918,
+            "median_interframe_diff": 1.231,
+            "frozen_frame_ratio": 0.398
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 398,
+          "decoded_frames": 398,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 125.86,
+            "min": 115.57,
+            "max": 132.74
+          },
+          "contrast_luma_std_mean": 43.65,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 379.36,
+            "p10": 239.85,
+            "median": 390.82,
+            "p90": 492.63
+          },
+          "blurry_frame_ratio": 0.0075,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.528,
+            "median_interframe_diff": 1.025,
+            "frozen_frame_ratio": 0.4736
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 6,
+      "task": "这是一个任务",
+      "length_frames": 350,
+      "duration_s": 11.667,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.304)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 350,
+          "decoded_frames": 350,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 108.97,
+            "min": 92.48,
+            "max": 120.19
+          },
+          "contrast_luma_std_mean": 59.77,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 575.81,
+            "p10": 334.82,
+            "median": 571.7,
+            "p90": 733.89
+          },
+          "blurry_frame_ratio": 0.0029,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.711,
+            "median_interframe_diff": 1.269,
+            "frozen_frame_ratio": 0.3668
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 350,
+          "decoded_frames": 350,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 119.95,
+            "min": 103.95,
+            "max": 134.15
+          },
+          "contrast_luma_std_mean": 44.74,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 472.21,
+            "p10": 279.12,
+            "median": 497.55,
+            "p90": 603.82
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.304,
+            "median_interframe_diff": 0.994,
+            "frozen_frame_ratio": 0.5186
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.304)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 7,
+      "task": "这是一个任务",
+      "length_frames": 345,
+      "duration_s": 11.5,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.09)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 345,
+          "decoded_frames": 345,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 113.75,
+            "min": 95.16,
+            "max": 126.4
+          },
+          "contrast_luma_std_mean": 61.38,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 487.88,
+            "p10": 328.42,
+            "median": 388.49,
+            "p90": 717.41
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.676,
+            "median_interframe_diff": 1.268,
+            "frozen_frame_ratio": 0.4331
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 345,
+          "decoded_frames": 345,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.03,
+            "min": 113.01,
+            "max": 134.1
+          },
+          "contrast_luma_std_mean": 44.31,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 482.15,
+            "p10": 294.57,
+            "median": 523.58,
+            "p90": 554.69
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.09,
+            "median_interframe_diff": 1.007,
+            "frozen_frame_ratio": 0.4884
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.09)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 8,
+      "task": "这是一个任务",
+      "length_frames": 464,
+      "duration_s": 15.467,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 464,
+          "decoded_frames": 464,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.64,
+            "min": 95.68,
+            "max": 138.77
+          },
+          "contrast_luma_std_mean": 55.27,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 478.0,
+            "p10": 193.33,
+            "median": 436.58,
+            "p90": 793.16
+          },
+          "blurry_frame_ratio": 0.0302,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.104,
+            "median_interframe_diff": 1.927,
+            "frozen_frame_ratio": 0.3132
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 464,
+          "decoded_frames": 464,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.75,
+            "min": 83.66,
+            "max": 133.16
+          },
+          "contrast_luma_std_mean": 47.04,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 479.25,
+            "p10": 227.35,
+            "median": 546.07,
+            "p90": 658.52
+          },
+          "blurry_frame_ratio": 0.0022,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.799,
+            "median_interframe_diff": 1.125,
+            "frozen_frame_ratio": 0.3952
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 9,
+      "task": "这是一个任务",
+      "length_frames": 414,
+      "duration_s": 13.8,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 414,
+          "decoded_frames": 414,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.03,
+            "min": 94.94,
+            "max": 137.03
+          },
+          "contrast_luma_std_mean": 52.24,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 437.8,
+            "p10": 157.36,
+            "median": 451.44,
+            "p90": 767.08
+          },
+          "blurry_frame_ratio": 0.029,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.798,
+            "median_interframe_diff": 2.36,
+            "frozen_frame_ratio": 0.3341
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 414,
+          "decoded_frames": 414,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.46,
+            "min": 93.01,
+            "max": 134.91
+          },
+          "contrast_luma_std_mean": 50.92,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 534.86,
+            "p10": 208.25,
+            "median": 622.92,
+            "p90": 862.45
+          },
+          "blurry_frame_ratio": 0.0362,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.653,
+            "median_interframe_diff": 1.351,
+            "frozen_frame_ratio": 0.3874
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 10,
+      "task": "这是一个任务",
+      "length_frames": 437,
+      "duration_s": 14.567,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.408)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 437,
+          "decoded_frames": 437,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 107.42,
+            "min": 93.36,
+            "max": 122.75
+          },
+          "contrast_luma_std_mean": 66.71,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 643.26,
+            "p10": 363.73,
+            "median": 592.83,
+            "p90": 943.11
+          },
+          "blurry_frame_ratio": 0.0023,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.586,
+            "median_interframe_diff": 2.224,
+            "frozen_frame_ratio": 0.2615
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 437,
+          "decoded_frames": 437,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 124.85,
+            "min": 113.54,
+            "max": 133.13
+          },
+          "contrast_luma_std_mean": 44.28,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 407.31,
+            "p10": 244.08,
+            "median": 432.94,
+            "p90": 554.75
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.408,
+            "median_interframe_diff": 1.157,
+            "frozen_frame_ratio": 0.4037
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.408)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 11,
+      "task": "这是一个任务",
+      "length_frames": 466,
+      "duration_s": 15.533,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.095)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 466,
+          "decoded_frames": 466,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.51,
+            "min": 90.33,
+            "max": 129.84
+          },
+          "contrast_luma_std_mean": 62.95,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 582.51,
+            "p10": 265.12,
+            "median": 604.13,
+            "p90": 739.25
+          },
+          "blurry_frame_ratio": 0.0236,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.718,
+            "median_interframe_diff": 1.018,
+            "frozen_frame_ratio": 0.4968
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 466,
+          "decoded_frames": 466,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 124.61,
+            "min": 106.51,
+            "max": 133.49
+          },
+          "contrast_luma_std_mean": 42.23,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 402.92,
+            "p10": 254.22,
+            "median": 441.07,
+            "p90": 506.73
+          },
+          "blurry_frame_ratio": 0.0021,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.095,
+            "median_interframe_diff": 0.929,
+            "frozen_frame_ratio": 0.5978
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.095)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 12,
+      "task": "这是一个任务",
+      "length_frames": 396,
+      "duration_s": 13.2,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.2)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 396,
+          "decoded_frames": 396,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 109.88,
+            "min": 93.51,
+            "max": 122.9
+          },
+          "contrast_luma_std_mean": 60.95,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 502.68,
+            "p10": 304.65,
+            "median": 472.71,
+            "p90": 724.2
+          },
+          "blurry_frame_ratio": 0.0051,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.799,
+            "median_interframe_diff": 0.987,
+            "frozen_frame_ratio": 0.5139
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 396,
+          "decoded_frames": 396,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 120.96,
+            "min": 109.35,
+            "max": 135.65
+          },
+          "contrast_luma_std_mean": 43.65,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 401.66,
+            "p10": 248.22,
+            "median": 434.11,
+            "p90": 457.8
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.2,
+            "median_interframe_diff": 0.997,
+            "frozen_frame_ratio": 0.519
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.2)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 13,
+      "task": "这是一个任务",
+      "length_frames": 428,
+      "duration_s": 14.267,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 428,
+          "decoded_frames": 428,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.37,
+            "min": 97.66,
+            "max": 137.55
+          },
+          "contrast_luma_std_mean": 53.21,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 406.91,
+            "p10": 158.05,
+            "median": 327.53,
+            "p90": 733.01
+          },
+          "blurry_frame_ratio": 0.0888,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.043,
+            "median_interframe_diff": 1.677,
+            "frozen_frame_ratio": 0.377
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 428,
+          "decoded_frames": 428,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.36,
+            "min": 70.11,
+            "max": 133.64
+          },
+          "contrast_luma_std_mean": 49.45,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 496.67,
+            "p10": 233.02,
+            "median": 577.44,
+            "p90": 637.44
+          },
+          "blurry_frame_ratio": 0.0047,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.216,
+            "median_interframe_diff": 1.075,
+            "frozen_frame_ratio": 0.4637
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 14,
+      "task": "这是一个任务",
+      "length_frames": 380,
+      "duration_s": 12.667,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 380,
+          "decoded_frames": 380,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.42,
+            "min": 103.46,
+            "max": 133.97
+          },
+          "contrast_luma_std_mean": 57.82,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 425.26,
+            "p10": 256.7,
+            "median": 279.43,
+            "p90": 704.02
+          },
+          "blurry_frame_ratio": 0.0026,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.589,
+            "median_interframe_diff": 1.002,
+            "frozen_frame_ratio": 0.496
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 380,
+          "decoded_frames": 380,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.72,
+            "min": 94.16,
+            "max": 135.08
+          },
+          "contrast_luma_std_mean": 46.39,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 448.09,
+            "p10": 237.05,
+            "median": 519.59,
+            "p90": 549.52
+          },
+          "blurry_frame_ratio": 0.0026,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.56,
+            "median_interframe_diff": 0.996,
+            "frozen_frame_ratio": 0.5172
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 15,
+      "task": "这是一个任务",
+      "length_frames": 324,
+      "duration_s": 10.8,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 324,
+          "decoded_frames": 324,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 119.91,
+            "min": 98.66,
+            "max": 132.87
+          },
+          "contrast_luma_std_mean": 58.55,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 419.02,
+            "p10": 206.69,
+            "median": 357.87,
+            "p90": 648.79
+          },
+          "blurry_frame_ratio": 0.0278,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.998,
+            "median_interframe_diff": 1.062,
+            "frozen_frame_ratio": 0.4799
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 324,
+          "decoded_frames": 324,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 122.24,
+            "min": 104.9,
+            "max": 135.64
+          },
+          "contrast_luma_std_mean": 45.28,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 409.52,
+            "p10": 208.67,
+            "median": 480.38,
+            "p90": 508.36
+          },
+          "blurry_frame_ratio": 0.0062,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.752,
+            "median_interframe_diff": 1.024,
+            "frozen_frame_ratio": 0.4396
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 16,
+      "task": "这是一个任务",
+      "length_frames": 317,
+      "duration_s": 10.567,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 317,
+          "decoded_frames": 317,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.79,
+            "min": 101.33,
+            "max": 133.41
+          },
+          "contrast_luma_std_mean": 59.89,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 452.68,
+            "p10": 236.84,
+            "median": 336.96,
+            "p90": 733.63
+          },
+          "blurry_frame_ratio": 0.0379,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.197,
+            "median_interframe_diff": 1.798,
+            "frozen_frame_ratio": 0.3829
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 317,
+          "decoded_frames": 317,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 120.5,
+            "min": 103.15,
+            "max": 135.34
+          },
+          "contrast_luma_std_mean": 44.25,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 459.29,
+            "p10": 230.4,
+            "median": 523.57,
+            "p90": 569.18
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.545,
+            "median_interframe_diff": 1.076,
+            "frozen_frame_ratio": 0.3861
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 17,
+      "task": "这是一个任务",
+      "length_frames": 478,
+      "duration_s": 15.933,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 478,
+          "decoded_frames": 478,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.97,
+            "min": 103.96,
+            "max": 135.21
+          },
+          "contrast_luma_std_mean": 56.23,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 415.88,
+            "p10": 211.74,
+            "median": 276.79,
+            "p90": 755.34
+          },
+          "blurry_frame_ratio": 0.0356,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.02,
+            "median_interframe_diff": 1.927,
+            "frozen_frame_ratio": 0.348
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 478,
+          "decoded_frames": 478,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 110.93,
+            "min": 74.72,
+            "max": 134.2
+          },
+          "contrast_luma_std_mean": 53.37,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 522.41,
+            "p10": 217.47,
+            "median": 537.84,
+            "p90": 811.69
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.059,
+            "median_interframe_diff": 1.342,
+            "frozen_frame_ratio": 0.3606
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 18,
+      "task": "这是一个任务",
+      "length_frames": 500,
+      "duration_s": 16.667,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 500,
+          "decoded_frames": 500,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.61,
+            "min": 89.08,
+            "max": 137.72
+          },
+          "contrast_luma_std_mean": 53.8,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 486.21,
+            "p10": 251.27,
+            "median": 401.16,
+            "p90": 803.95
+          },
+          "blurry_frame_ratio": 0.016,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.749,
+            "median_interframe_diff": 1.256,
+            "frozen_frame_ratio": 0.4349
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 500,
+          "decoded_frames": 500,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.46,
+            "min": 65.98,
+            "max": 148.84
+          },
+          "contrast_luma_std_mean": 50.0,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 540.87,
+            "p10": 209.97,
+            "median": 570.85,
+            "p90": 983.53
+          },
+          "blurry_frame_ratio": 0.01,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.223,
+            "median_interframe_diff": 0.974,
+            "frozen_frame_ratio": 0.5571
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 19,
+      "task": "这是一个任务",
+      "length_frames": 531,
+      "duration_s": 17.7,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 531,
+          "decoded_frames": 531,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.66,
+            "min": 97.12,
+            "max": 135.94
+          },
+          "contrast_luma_std_mean": 54.85,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 472.22,
+            "p10": 171.63,
+            "median": 400.92,
+            "p90": 786.27
+          },
+          "blurry_frame_ratio": 0.0169,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.6,
+            "median_interframe_diff": 2.037,
+            "frozen_frame_ratio": 0.3226
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 531,
+          "decoded_frames": 531,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 119.56,
+            "min": 50.82,
+            "max": 134.74
+          },
+          "contrast_luma_std_mean": 48.9,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 527.29,
+            "p10": 238.93,
+            "median": 587.57,
+            "p90": 808.42
+          },
+          "blurry_frame_ratio": 0.0038,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.915,
+            "median_interframe_diff": 1.04,
+            "frozen_frame_ratio": 0.4774
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 20,
+      "task": "这是一个任务",
+      "length_frames": 477,
+      "duration_s": 15.9,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.231)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 477,
+          "decoded_frames": 477,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.09,
+            "min": 96.55,
+            "max": 127.1
+          },
+          "contrast_luma_std_mean": 62.98,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 569.65,
+            "p10": 393.2,
+            "median": 609.58,
+            "p90": 694.52
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.553,
+            "median_interframe_diff": 1.315,
+            "frozen_frame_ratio": 0.4517
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 477,
+          "decoded_frames": 477,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 124.92,
+            "min": 114.59,
+            "max": 133.58
+          },
+          "contrast_luma_std_mean": 43.13,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 351.17,
+            "p10": 231.43,
+            "median": 373.0,
+            "p90": 441.72
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.231,
+            "median_interframe_diff": 0.934,
+            "frozen_frame_ratio": 0.5546
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.231)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 21,
+      "task": "这是一个任务",
+      "length_frames": 466,
+      "duration_s": 15.533,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.305)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 466,
+          "decoded_frames": 466,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 113.75,
+            "min": 91.41,
+            "max": 125.06
+          },
+          "contrast_luma_std_mean": 58.84,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 440.81,
+            "p10": 253.69,
+            "median": 363.05,
+            "p90": 735.68
+          },
+          "blurry_frame_ratio": 0.015,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.824,
+            "median_interframe_diff": 1.471,
+            "frozen_frame_ratio": 0.4667
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 466,
+          "decoded_frames": 466,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.38,
+            "min": 101.82,
+            "max": 135.0
+          },
+          "contrast_luma_std_mean": 45.71,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 459.61,
+            "p10": 226.89,
+            "median": 519.68,
+            "p90": 552.52
+          },
+          "blurry_frame_ratio": 0.0064,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.305,
+            "median_interframe_diff": 0.994,
+            "frozen_frame_ratio": 0.5591
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.305)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 22,
+      "task": "这是一个任务",
+      "length_frames": 534,
+      "duration_s": 17.8,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 534,
+          "decoded_frames": 534,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.49,
+            "min": 81.82,
+            "max": 156.21
+          },
+          "contrast_luma_std_mean": 55.95,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 481.62,
+            "p10": 256.9,
+            "median": 448.74,
+            "p90": 740.27
+          },
+          "blurry_frame_ratio": 0.0169,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.24,
+            "median_interframe_diff": 1.709,
+            "frozen_frame_ratio": 0.4128
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 534,
+          "decoded_frames": 534,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.65,
+            "min": 50.81,
+            "max": 144.28
+          },
+          "contrast_luma_std_mean": 49.69,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 503.85,
+            "p10": 241.03,
+            "median": 518.38,
+            "p90": 966.55
+          },
+          "blurry_frame_ratio": 0.0056,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.63,
+            "median_interframe_diff": 1.112,
+            "frozen_frame_ratio": 0.4296
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 23,
+      "task": "这是一个任务",
+      "length_frames": 473,
+      "duration_s": 15.767,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 473,
+          "decoded_frames": 473,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.07,
+            "min": 94.98,
+            "max": 139.52
+          },
+          "contrast_luma_std_mean": 52.94,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 413.45,
+            "p10": 201.06,
+            "median": 304.82,
+            "p90": 710.0
+          },
+          "blurry_frame_ratio": 0.0233,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.777,
+            "median_interframe_diff": 1.04,
+            "frozen_frame_ratio": 0.4767
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 473,
+          "decoded_frames": 473,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.3,
+            "min": 87.16,
+            "max": 134.63
+          },
+          "contrast_luma_std_mean": 50.55,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 520.27,
+            "p10": 254.89,
+            "median": 569.61,
+            "p90": 694.11
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.066,
+            "median_interframe_diff": 1.014,
+            "frozen_frame_ratio": 0.4703
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 24,
+      "task": "这是一个任务",
+      "length_frames": 778,
+      "duration_s": 25.933,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 778,
+          "decoded_frames": 778,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.04,
+            "min": 91.79,
+            "max": 149.61
+          },
+          "contrast_luma_std_mean": 52.52,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 392.52,
+            "p10": 181.91,
+            "median": 237.62,
+            "p90": 742.64
+          },
+          "blurry_frame_ratio": 0.036,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.48,
+            "median_interframe_diff": 1.516,
+            "frozen_frame_ratio": 0.3398
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 778,
+          "decoded_frames": 778,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.41,
+            "min": 68.02,
+            "max": 135.71
+          },
+          "contrast_luma_std_mean": 48.16,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 538.27,
+            "p10": 247.4,
+            "median": 575.76,
+            "p90": 758.5
+          },
+          "blurry_frame_ratio": 0.0039,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.766,
+            "median_interframe_diff": 1.166,
+            "frozen_frame_ratio": 0.3964
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 25,
+      "task": "这是一个任务",
+      "length_frames": 437,
+      "duration_s": 14.567,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.25)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 437,
+          "decoded_frames": 437,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 124.68,
+            "min": 105.48,
+            "max": 137.94
+          },
+          "contrast_luma_std_mean": 48.92,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 356.45,
+            "p10": 186.39,
+            "median": 195.93,
+            "p90": 696.96
+          },
+          "blurry_frame_ratio": 0.0366,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.192,
+            "median_interframe_diff": 0.95,
+            "frozen_frame_ratio": 0.5321
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 437,
+          "decoded_frames": 437,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.06,
+            "min": 100.19,
+            "max": 135.4
+          },
+          "contrast_luma_std_mean": 46.64,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 475.07,
+            "p10": 228.79,
+            "median": 525.07,
+            "p90": 574.7
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.25,
+            "median_interframe_diff": 0.99,
+            "frozen_frame_ratio": 0.5344
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.25)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 26,
+      "task": "这是一个任务",
+      "length_frames": 422,
+      "duration_s": 14.067,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.427)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 422,
+          "decoded_frames": 422,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.36,
+            "min": 102.62,
+            "max": 135.66
+          },
+          "contrast_luma_std_mean": 53.79,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 375.53,
+            "p10": 213.08,
+            "median": 228.43,
+            "p90": 704.56
+          },
+          "blurry_frame_ratio": 0.0118,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.987,
+            "median_interframe_diff": 0.996,
+            "frozen_frame_ratio": 0.5012
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 422,
+          "decoded_frames": 422,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.94,
+            "min": 88.72,
+            "max": 135.07
+          },
+          "contrast_luma_std_mean": 46.54,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 458.66,
+            "p10": 268.22,
+            "median": 489.79,
+            "p90": 580.75
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.427,
+            "median_interframe_diff": 0.986,
+            "frozen_frame_ratio": 0.5439
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.427)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 27,
+      "task": "这是一个任务",
+      "length_frames": 449,
+      "duration_s": 14.967,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧61.4%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 449,
+          "decoded_frames": 449,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 120.2,
+            "min": 105.37,
+            "max": 130.78
+          },
+          "contrast_luma_std_mean": 56.02,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 406.07,
+            "p10": 237.82,
+            "median": 334.98,
+            "p90": 657.69
+          },
+          "blurry_frame_ratio": 0.0223,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.27,
+            "median_interframe_diff": 0.924,
+            "frozen_frame_ratio": 0.5558
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 449,
+          "decoded_frames": 449,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.85,
+            "min": 106.72,
+            "max": 134.35
+          },
+          "contrast_luma_std_mean": 45.11,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 454.49,
+            "p10": 219.53,
+            "median": 522.53,
+            "p90": 533.13
+          },
+          "blurry_frame_ratio": 0.0022,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.232,
+            "median_interframe_diff": 0.985,
+            "frozen_frame_ratio": 0.6138
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧61.4%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 28,
+      "task": "这是一个任务",
+      "length_frames": 440,
+      "duration_s": 14.667,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.14)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 440,
+          "decoded_frames": 440,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.67,
+            "min": 96.85,
+            "max": 135.98
+          },
+          "contrast_luma_std_mean": 60.95,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 482.62,
+            "p10": 248.0,
+            "median": 481.18,
+            "p90": 675.44
+          },
+          "blurry_frame_ratio": 0.0068,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.138,
+            "median_interframe_diff": 1.436,
+            "frozen_frame_ratio": 0.4487
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 440,
+          "decoded_frames": 440,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.62,
+            "min": 112.58,
+            "max": 134.57
+          },
+          "contrast_luma_std_mean": 44.2,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 418.73,
+            "p10": 224.67,
+            "median": 469.12,
+            "p90": 500.83
+          },
+          "blurry_frame_ratio": 0.0023,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.14,
+            "median_interframe_diff": 0.988,
+            "frozen_frame_ratio": 0.5558
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.14)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 29,
+      "task": "这是一个任务",
+      "length_frames": 413,
+      "duration_s": 13.767,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧61.2%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 413,
+          "decoded_frames": 413,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 120.84,
+            "min": 95.62,
+            "max": 130.35
+          },
+          "contrast_luma_std_mean": 57.02,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 477.45,
+            "p10": 260.49,
+            "median": 400.0,
+            "p90": 754.0
+          },
+          "blurry_frame_ratio": 0.0097,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.607,
+            "median_interframe_diff": 0.868,
+            "frozen_frame_ratio": 0.5874
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 413,
+          "decoded_frames": 413,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.34,
+            "min": 116.19,
+            "max": 133.44
+          },
+          "contrast_luma_std_mean": 43.34,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 400.88,
+            "p10": 235.33,
+            "median": 444.99,
+            "p90": 457.76
+          },
+          "blurry_frame_ratio": 0.0097,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.054,
+            "median_interframe_diff": 0.985,
+            "frozen_frame_ratio": 0.6117
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧61.2%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 30,
+      "task": "这是一个任务",
+      "length_frames": 447,
+      "duration_s": 14.9,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧67.5%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 447,
+          "decoded_frames": 447,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.87,
+            "min": 96.58,
+            "max": 121.62
+          },
+          "contrast_luma_std_mean": 63.66,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 565.26,
+            "p10": 371.15,
+            "median": 532.99,
+            "p90": 761.28
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.049,
+            "median_interframe_diff": 0.943,
+            "frozen_frame_ratio": 0.5471
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 447,
+          "decoded_frames": 447,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.45,
+            "min": 113.51,
+            "max": 134.02
+          },
+          "contrast_luma_std_mean": 43.97,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 394.4,
+            "p10": 260.88,
+            "median": 436.03,
+            "p90": 444.62
+          },
+          "blurry_frame_ratio": 0.0067,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 0.999,
+            "median_interframe_diff": 0.914,
+            "frozen_frame_ratio": 0.6749
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧67.5%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 31,
+      "task": "这是一个任务",
+      "length_frames": 469,
+      "duration_s": 15.633,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧74.2%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 469,
+          "decoded_frames": 469,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 113.75,
+            "min": 95.22,
+            "max": 124.33
+          },
+          "contrast_luma_std_mean": 61.56,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 556.21,
+            "p10": 314.18,
+            "median": 559.5,
+            "p90": 728.63
+          },
+          "blurry_frame_ratio": 0.0085,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.788,
+            "median_interframe_diff": 0.953,
+            "frozen_frame_ratio": 0.5534
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 469,
+          "decoded_frames": 469,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.41,
+            "min": 115.87,
+            "max": 135.49
+          },
+          "contrast_luma_std_mean": 43.02,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 415.34,
+            "p10": 308.71,
+            "median": 450.41,
+            "p90": 466.51
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 0.83,
+            "median_interframe_diff": 0.906,
+            "frozen_frame_ratio": 0.7415
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧74.2%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 32,
+      "task": "这是一个任务",
+      "length_frames": 524,
+      "duration_s": 17.467,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧66.5%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 524,
+          "decoded_frames": 524,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.53,
+            "min": 89.83,
+            "max": 123.8
+          },
+          "contrast_luma_std_mean": 62.22,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 614.8,
+            "p10": 355.22,
+            "median": 627.18,
+            "p90": 760.92
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.51,
+            "median_interframe_diff": 1.057,
+            "frozen_frame_ratio": 0.4761
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 524,
+          "decoded_frames": 524,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 122.23,
+            "min": 115.69,
+            "max": 135.38
+          },
+          "contrast_luma_std_mean": 42.76,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 401.79,
+            "p10": 226.85,
+            "median": 455.24,
+            "p90": 473.17
+          },
+          "blurry_frame_ratio": 0.0076,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.002,
+            "median_interframe_diff": 0.967,
+            "frozen_frame_ratio": 0.6654
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧66.5%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 33,
+      "task": "这是一个任务",
+      "length_frames": 408,
+      "duration_s": 13.6,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧61.2%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 408,
+          "decoded_frames": 408,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.36,
+            "min": 98.24,
+            "max": 131.44
+          },
+          "contrast_luma_std_mean": 59.37,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 488.44,
+            "p10": 292.33,
+            "median": 374.32,
+            "p90": 782.16
+          },
+          "blurry_frame_ratio": 0.0049,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.799,
+            "median_interframe_diff": 1.23,
+            "frozen_frame_ratio": 0.4791
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 408,
+          "decoded_frames": 408,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.95,
+            "min": 106.35,
+            "max": 135.22
+          },
+          "contrast_luma_std_mean": 43.98,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 445.08,
+            "p10": 233.51,
+            "median": 488.63,
+            "p90": 584.5
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.2,
+            "median_interframe_diff": 0.985,
+            "frozen_frame_ratio": 0.6118
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧61.2%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 34,
+      "task": "这是一个任务",
+      "length_frames": 426,
+      "duration_s": 14.2,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.421)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 426,
+          "decoded_frames": 426,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.73,
+            "min": 105.6,
+            "max": 132.97
+          },
+          "contrast_luma_std_mean": 54.45,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 354.02,
+            "p10": 204.23,
+            "median": 214.09,
+            "p90": 692.81
+          },
+          "blurry_frame_ratio": 0.0211,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.838,
+            "median_interframe_diff": 1.07,
+            "frozen_frame_ratio": 0.48
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 426,
+          "decoded_frames": 426,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.08,
+            "min": 94.85,
+            "max": 134.64
+          },
+          "contrast_luma_std_mean": 47.29,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 481.95,
+            "p10": 240.85,
+            "median": 545.02,
+            "p90": 578.28
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.421,
+            "median_interframe_diff": 0.994,
+            "frozen_frame_ratio": 0.5294
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.421)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 35,
+      "task": "这是一个任务",
+      "length_frames": 467,
+      "duration_s": 15.567,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧60.5%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 467,
+          "decoded_frames": 467,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.28,
+            "min": 101.72,
+            "max": 138.6
+          },
+          "contrast_luma_std_mean": 51.5,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 410.34,
+            "p10": 216.72,
+            "median": 289.48,
+            "p90": 747.49
+          },
+          "blurry_frame_ratio": 0.0107,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.459,
+            "median_interframe_diff": 0.998,
+            "frozen_frame_ratio": 0.5021
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 467,
+          "decoded_frames": 467,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.51,
+            "min": 86.9,
+            "max": 135.4
+          },
+          "contrast_luma_std_mean": 47.02,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 461.4,
+            "p10": 240.4,
+            "median": 494.74,
+            "p90": 614.57
+          },
+          "blurry_frame_ratio": 0.0021,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.245,
+            "median_interframe_diff": 0.975,
+            "frozen_frame_ratio": 0.6052
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧60.5%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 36,
+      "task": "这是一个任务",
+      "length_frames": 509,
+      "duration_s": 16.967,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧60.0%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 509,
+          "decoded_frames": 509,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 120.14,
+            "min": 102.18,
+            "max": 137.73
+          },
+          "contrast_luma_std_mean": 51.14,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 449.29,
+            "p10": 248.31,
+            "median": 292.75,
+            "p90": 769.69
+          },
+          "blurry_frame_ratio": 0.0118,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.725,
+            "median_interframe_diff": 1.058,
+            "frozen_frame_ratio": 0.4941
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 509,
+          "decoded_frames": 509,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.6,
+            "min": 71.95,
+            "max": 134.56
+          },
+          "contrast_luma_std_mean": 47.25,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 467.84,
+            "p10": 207.02,
+            "median": 539.7,
+            "p90": 617.66
+          },
+          "blurry_frame_ratio": 0.002,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.616,
+            "median_interframe_diff": 0.976,
+            "frozen_frame_ratio": 0.6004
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧60.0%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 37,
+      "task": "这是一个任务",
+      "length_frames": 594,
+      "duration_s": 19.8,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 594,
+          "decoded_frames": 594,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 120.85,
+            "min": 103.04,
+            "max": 137.02
+          },
+          "contrast_luma_std_mean": 51.91,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 413.04,
+            "p10": 159.2,
+            "median": 325.72,
+            "p90": 726.19
+          },
+          "blurry_frame_ratio": 0.0269,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.304,
+            "median_interframe_diff": 1.159,
+            "frozen_frame_ratio": 0.4637
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 594,
+          "decoded_frames": 594,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.03,
+            "min": 71.82,
+            "max": 133.55
+          },
+          "contrast_luma_std_mean": 50.66,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 523.09,
+            "p10": 201.4,
+            "median": 542.5,
+            "p90": 948.96
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.664,
+            "median_interframe_diff": 0.988,
+            "frozen_frame_ratio": 0.5245
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 38,
+      "task": "这是一个任务",
+      "length_frames": 506,
+      "duration_s": 16.867,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 506,
+          "decoded_frames": 506,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.98,
+            "min": 106.58,
+            "max": 139.88
+          },
+          "contrast_luma_std_mean": 49.46,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 332.67,
+            "p10": 156.71,
+            "median": 160.9,
+            "p90": 718.66
+          },
+          "blurry_frame_ratio": 0.0119,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.441,
+            "median_interframe_diff": 0.889,
+            "frozen_frame_ratio": 0.5762
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 506,
+          "decoded_frames": 506,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 113.19,
+            "min": 83.38,
+            "max": 135.49
+          },
+          "contrast_luma_std_mean": 50.07,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 493.87,
+            "p10": 279.7,
+            "median": 512.14,
+            "p90": 629.92
+          },
+          "blurry_frame_ratio": 0.0079,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.568,
+            "median_interframe_diff": 0.971,
+            "frozen_frame_ratio": 0.596
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 39,
+      "task": "这是一个任务",
+      "length_frames": 437,
+      "duration_s": 14.567,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 437,
+          "decoded_frames": 437,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.31,
+            "min": 103.55,
+            "max": 134.13
+          },
+          "contrast_luma_std_mean": 51.95,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 382.25,
+            "p10": 208.43,
+            "median": 241.17,
+            "p90": 684.75
+          },
+          "blurry_frame_ratio": 0.0183,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.429,
+            "median_interframe_diff": 0.96,
+            "frozen_frame_ratio": 0.5229
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 437,
+          "decoded_frames": 437,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.07,
+            "min": 100.53,
+            "max": 135.8
+          },
+          "contrast_luma_std_mean": 48.62,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 480.42,
+            "p10": 214.58,
+            "median": 521.06,
+            "p90": 624.36
+          },
+          "blurry_frame_ratio": 0.0046,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.57,
+            "median_interframe_diff": 0.989,
+            "frozen_frame_ratio": 0.5183
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 40,
+      "task": "这是一个任务",
+      "length_frames": 487,
+      "duration_s": 16.233,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧64.6%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 487,
+          "decoded_frames": 487,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.81,
+            "min": 99.42,
+            "max": 134.09
+          },
+          "contrast_luma_std_mean": 54.93,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 402.72,
+            "p10": 238.03,
+            "median": 243.93,
+            "p90": 708.86
+          },
+          "blurry_frame_ratio": 0.0123,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.562,
+            "median_interframe_diff": 0.813,
+            "frozen_frame_ratio": 0.5514
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 487,
+          "decoded_frames": 487,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.76,
+            "min": 100.16,
+            "max": 134.72
+          },
+          "contrast_luma_std_mean": 46.81,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 460.19,
+            "p10": 239.52,
+            "median": 505.06,
+            "p90": 563.15
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.267,
+            "median_interframe_diff": 0.983,
+            "frozen_frame_ratio": 0.6461
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧64.6%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 41,
+      "task": "这是一个任务",
+      "length_frames": 462,
+      "duration_s": 15.4,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧64.0%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 462,
+          "decoded_frames": 462,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.74,
+            "min": 95.19,
+            "max": 127.55
+          },
+          "contrast_luma_std_mean": 61.43,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 509.31,
+            "p10": 292.76,
+            "median": 454.44,
+            "p90": 726.34
+          },
+          "blurry_frame_ratio": 0.0022,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.279,
+            "median_interframe_diff": 0.959,
+            "frozen_frame_ratio": 0.5163
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 462,
+          "decoded_frames": 462,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.22,
+            "min": 115.98,
+            "max": 135.39
+          },
+          "contrast_luma_std_mean": 44.25,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 407.45,
+            "p10": 218.18,
+            "median": 462.32,
+            "p90": 472.94
+          },
+          "blurry_frame_ratio": 0.0173,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.141,
+            "median_interframe_diff": 0.978,
+            "frozen_frame_ratio": 0.6399
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧64.0%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 42,
+      "task": "这是一个任务",
+      "length_frames": 440,
+      "duration_s": 14.667,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧63.1%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 440,
+          "decoded_frames": 440,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.29,
+            "min": 95.68,
+            "max": 125.8
+          },
+          "contrast_luma_std_mean": 57.13,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 473.7,
+            "p10": 339.58,
+            "median": 372.91,
+            "p90": 757.61
+          },
+          "blurry_frame_ratio": 0.0045,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.035,
+            "median_interframe_diff": 0.925,
+            "frozen_frame_ratio": 0.5376
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 440,
+          "decoded_frames": 440,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.52,
+            "min": 105.58,
+            "max": 135.9
+          },
+          "contrast_luma_std_mean": 46.33,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 412.93,
+            "p10": 226.02,
+            "median": 453.79,
+            "p90": 489.88
+          },
+          "blurry_frame_ratio": 0.0045,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.365,
+            "median_interframe_diff": 0.971,
+            "frozen_frame_ratio": 0.631
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧63.1%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 43,
+      "task": "这是一个任务",
+      "length_frames": 454,
+      "duration_s": 15.133,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:画面近乎静止/变化很小(冻结帧63.4%)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 454,
+          "decoded_frames": 454,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 122.59,
+            "min": 101.94,
+            "max": 141.59
+          },
+          "contrast_luma_std_mean": 52.05,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 351.45,
+            "p10": 209.25,
+            "median": 213.18,
+            "p90": 724.06
+          },
+          "blurry_frame_ratio": 0.0352,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.703,
+            "median_interframe_diff": 0.838,
+            "frozen_frame_ratio": 0.5762
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 454,
+          "decoded_frames": 454,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 111.36,
+            "min": 101.66,
+            "max": 135.18
+          },
+          "contrast_luma_std_mean": 49.3,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 461.67,
+            "p10": 235.23,
+            "median": 497.81,
+            "p90": 544.24
+          },
+          "blurry_frame_ratio": 0.0198,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.631,
+            "median_interframe_diff": 0.961,
+            "frozen_frame_ratio": 0.6336
+          },
+          "issues": [
+            "轻微:画面近乎静止/变化很小(冻结帧63.4%)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 44,
+      "task": "这是一个任务",
+      "length_frames": 433,
+      "duration_s": 14.433,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 433,
+          "decoded_frames": 433,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 122.07,
+            "min": 92.56,
+            "max": 147.92
+          },
+          "contrast_luma_std_mean": 50.93,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 367.53,
+            "p10": 140.71,
+            "median": 182.61,
+            "p90": 779.94
+          },
+          "blurry_frame_ratio": 0.1109,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.547,
+            "median_interframe_diff": 1.588,
+            "frozen_frame_ratio": 0.4259
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 433,
+          "decoded_frames": 433,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.05,
+            "min": 68.33,
+            "max": 134.63
+          },
+          "contrast_luma_std_mean": 51.32,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 495.03,
+            "p10": 265.48,
+            "median": 508.32,
+            "p90": 692.24
+          },
+          "blurry_frame_ratio": 0.0208,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.468,
+            "median_interframe_diff": 1.16,
+            "frozen_frame_ratio": 0.4329
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 45,
+      "task": "这是一个任务",
+      "length_frames": 493,
+      "duration_s": 16.433,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 493,
+          "decoded_frames": 493,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 119.91,
+            "min": 101.24,
+            "max": 142.3
+          },
+          "contrast_luma_std_mean": 52.24,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 396.54,
+            "p10": 189.23,
+            "median": 290.07,
+            "p90": 720.29
+          },
+          "blurry_frame_ratio": 0.0345,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.507,
+            "median_interframe_diff": 0.963,
+            "frozen_frame_ratio": 0.5102
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 493,
+          "decoded_frames": 493,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 114.19,
+            "min": 84.58,
+            "max": 133.89
+          },
+          "contrast_luma_std_mean": 51.69,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 467.94,
+            "p10": 217.27,
+            "median": 512.64,
+            "p90": 643.9
+          },
+          "blurry_frame_ratio": 0.0304,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.091,
+            "median_interframe_diff": 0.976,
+            "frozen_frame_ratio": 0.5366
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 46,
+      "task": "这是一个任务",
+      "length_frames": 414,
+      "duration_s": 13.8,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 414,
+          "decoded_frames": 414,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 122.58,
+            "min": 102.55,
+            "max": 137.15
+          },
+          "contrast_luma_std_mean": 52.5,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 430.94,
+            "p10": 249.13,
+            "median": 268.13,
+            "p90": 747.58
+          },
+          "blurry_frame_ratio": 0.0145,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.402,
+            "median_interframe_diff": 0.843,
+            "frozen_frame_ratio": 0.569
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 414,
+          "decoded_frames": 414,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.6,
+            "min": 99.76,
+            "max": 133.65
+          },
+          "contrast_luma_std_mean": 48.51,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 406.35,
+            "p10": 180.07,
+            "median": 490.67,
+            "p90": 502.75
+          },
+          "blurry_frame_ratio": 0.0145,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.887,
+            "median_interframe_diff": 0.98,
+            "frozen_frame_ratio": 0.5521
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 47,
+      "task": "这是一个任务",
+      "length_frames": 482,
+      "duration_s": 16.067,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.289)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 482,
+          "decoded_frames": 482,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.68,
+            "min": 94.65,
+            "max": 123.75
+          },
+          "contrast_luma_std_mean": 61.2,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 537.5,
+            "p10": 368.04,
+            "median": 447.27,
+            "p90": 747.13
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.487,
+            "median_interframe_diff": 0.989,
+            "frozen_frame_ratio": 0.5073
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 482,
+          "decoded_frames": 482,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 123.35,
+            "min": 110.77,
+            "max": 137.57
+          },
+          "contrast_luma_std_mean": 45.45,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 361.56,
+            "p10": 225.37,
+            "median": 405.78,
+            "p90": 437.54
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.289,
+            "median_interframe_diff": 0.99,
+            "frozen_frame_ratio": 0.526
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.289)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 48,
+      "task": "这是一个任务",
+      "length_frames": 479,
+      "duration_s": 15.967,
+      "verdict": "marginal",
+      "suitable_for_training": true,
+      "quality_score": 90,
+      "issues": [
+        "[observation.images.top] 轻微:整段帧间变化很小(平均帧间差1.301)"
+      ],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 479,
+          "decoded_frames": 479,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 117.45,
+            "min": 97.71,
+            "max": 129.5
+          },
+          "contrast_luma_std_mean": 59.9,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 480.72,
+            "p10": 291.78,
+            "median": 475.29,
+            "p90": 627.73
+          },
+          "blurry_frame_ratio": 0.0084,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.692,
+            "median_interframe_diff": 1.298,
+            "frozen_frame_ratio": 0.4603
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 479,
+          "decoded_frames": 479,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 125.53,
+            "min": 115.09,
+            "max": 131.67
+          },
+          "contrast_luma_std_mean": 44.47,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 363.44,
+            "p10": 254.97,
+            "median": 373.89,
+            "p90": 486.33
+          },
+          "blurry_frame_ratio": 0.0021,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.301,
+            "median_interframe_diff": 0.913,
+            "frozen_frame_ratio": 0.5753
+          },
+          "issues": [
+            "轻微:整段帧间变化很小(平均帧间差1.301)"
+          ]
+        }
+      }
+    },
+    {
+      "episode_index": 49,
+      "task": "这是一个任务",
+      "length_frames": 571,
+      "duration_s": 19.033,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 571,
+          "decoded_frames": 571,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 112.35,
+            "min": 78.99,
+            "max": 159.94
+          },
+          "contrast_luma_std_mean": 64.47,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 509.2,
+            "p10": 272.5,
+            "median": 597.06,
+            "p90": 677.01
+          },
+          "blurry_frame_ratio": 0.0053,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 3.31,
+            "median_interframe_diff": 1.824,
+            "frozen_frame_ratio": 0.3316
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 571,
+          "decoded_frames": 571,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 126.56,
+            "min": 109.13,
+            "max": 150.7
+          },
+          "contrast_luma_std_mean": 42.28,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 386.64,
+            "p10": 269.64,
+            "median": 393.5,
+            "p90": 467.6
+          },
+          "blurry_frame_ratio": 0.007,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.536,
+            "median_interframe_diff": 1.086,
+            "frozen_frame_ratio": 0.4421
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 50,
+      "task": "这是一个任务",
+      "length_frames": 431,
+      "duration_s": 14.367,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 431,
+          "decoded_frames": 431,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 122.68,
+            "min": 100.05,
+            "max": 134.5
+          },
+          "contrast_luma_std_mean": 51.62,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 391.67,
+            "p10": 214.22,
+            "median": 282.71,
+            "p90": 724.61
+          },
+          "blurry_frame_ratio": 0.0348,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.848,
+            "median_interframe_diff": 1.054,
+            "frozen_frame_ratio": 0.4837
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 431,
+          "decoded_frames": 431,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 113.06,
+            "min": 93.78,
+            "max": 134.61
+          },
+          "contrast_luma_std_mean": 50.34,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 444.92,
+            "p10": 188.91,
+            "median": 494.23,
+            "p90": 532.38
+          },
+          "blurry_frame_ratio": 0.0255,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.069,
+            "median_interframe_diff": 1.014,
+            "frozen_frame_ratio": 0.4907
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 51,
+      "task": "这是一个任务",
+      "length_frames": 516,
+      "duration_s": 17.2,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 516,
+          "decoded_frames": 516,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.72,
+            "min": 75.27,
+            "max": 143.69
+          },
+          "contrast_luma_std_mean": 55.92,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 416.94,
+            "p10": 273.94,
+            "median": 312.58,
+            "p90": 739.77
+          },
+          "blurry_frame_ratio": 0.0233,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.558,
+            "median_interframe_diff": 0.879,
+            "frozen_frame_ratio": 0.5573
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 516,
+          "decoded_frames": 516,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 118.38,
+            "min": 99.0,
+            "max": 138.47
+          },
+          "contrast_luma_std_mean": 47.86,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 426.98,
+            "p10": 248.69,
+            "median": 459.18,
+            "p90": 564.28
+          },
+          "blurry_frame_ratio": 0.0136,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.534,
+            "median_interframe_diff": 1.022,
+            "frozen_frame_ratio": 0.466
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 52,
+      "task": "这是一个任务",
+      "length_frames": 510,
+      "duration_s": 17.0,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 510,
+          "decoded_frames": 510,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 121.56,
+            "min": 101.98,
+            "max": 131.29
+          },
+          "contrast_luma_std_mean": 47.95,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 356.76,
+            "p10": 184.61,
+            "median": 203.51,
+            "p90": 771.99
+          },
+          "blurry_frame_ratio": 0.0275,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.508,
+            "median_interframe_diff": 0.923,
+            "frozen_frame_ratio": 0.5403
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 510,
+          "decoded_frames": 510,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 115.76,
+            "min": 60.23,
+            "max": 136.01
+          },
+          "contrast_luma_std_mean": 51.28,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 480.46,
+            "p10": 212.73,
+            "median": 519.82,
+            "p90": 557.45
+          },
+          "blurry_frame_ratio": 0.0255,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.113,
+            "median_interframe_diff": 0.996,
+            "frozen_frame_ratio": 0.5069
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "episode_index": 53,
+      "task": "这是一个任务",
+      "length_frames": 415,
+      "duration_s": 13.833,
+      "verdict": "good",
+      "suitable_for_training": true,
+      "quality_score": 100,
+      "issues": [],
+      "cameras": {
+        "observation.images.wrist": {
+          "expected_frames": 415,
+          "decoded_frames": 415,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 116.94,
+            "min": 92.39,
+            "max": 135.84
+          },
+          "contrast_luma_std_mean": 57.3,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 508.27,
+            "p10": 279.41,
+            "median": 408.58,
+            "p90": 774.83
+          },
+          "blurry_frame_ratio": 0.0169,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 2.606,
+            "median_interframe_diff": 0.971,
+            "frozen_frame_ratio": 0.5121
+          },
+          "issues": []
+        },
+        "observation.images.top": {
+          "expected_frames": 415,
+          "decoded_frames": 415,
+          "missing_frames": 0,
+          "missing_ratio": 0.0,
+          "brightness": {
+            "mean": 119.38,
+            "min": 109.16,
+            "max": 134.05
+          },
+          "contrast_luma_std_mean": 47.78,
+          "dark_frame_ratio": 0.0,
+          "overexposed_frame_ratio": 0.0,
+          "sharpness_laplacian_var": {
+            "mean": 408.84,
+            "p10": 224.84,
+            "median": 439.97,
+            "p90": 487.63
+          },
+          "blurry_frame_ratio": 0.0,
+          "low_contrast_frame_ratio": 0.0,
+          "motion": {
+            "mean_interframe_diff": 1.674,
+            "median_interframe_diff": 0.979,
+            "frozen_frame_ratio": 0.5097
+          },
+          "issues": []
+        }
+      }
+    }
+  ]
+}

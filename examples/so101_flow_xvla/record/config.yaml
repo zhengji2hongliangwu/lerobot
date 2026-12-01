@@ -1,0 +1,111 @@
+# ============================================================
+# SO-101 机械臂数据采集配置文件
+# 修改本文件中的参数后，运行 calibrate.py 或 record.py 即可
+# ============================================================
+
+# ---------------- Leader 主控臂 ----------------
+leader:
+  type: so101_leader              # 通信器类型（so101_leader / so100_leader）
+  port: COM9                      # 串口（Windows: COMx, Linux: /dev/ttyUSBx）
+  id: leader_arm_R12260614                  # 设备标识，用于区分多个同类设备
+  use_degrees: true               # 角度单位使用度
+  num_read_retries: 2             # 电机读取失败重试次数
+
+# ---------------- Follower 从动臂 ----------------
+follower:
+  type: so101_follower           # 机器人类型（so101_follower / so100_follower）
+  port: COM10                     # 串口
+  id: follower_arm_R07260614      # 设备标识
+  disable_torque_on_disconnect: true   # 断开时自动关闭力矩（安全）
+  use_degrees: true
+  num_read_retries: 2
+  max_relative_target: null       # 安全限幅，null=不限；设为正数限制单步位移
+  # 位置环 PID 增益（写入 STS3215 电机）
+  position_p_coefficient: 16
+  position_i_coefficient: 0
+  position_d_coefficient: 32
+
+# ---------------- 摄像头 ----------------
+# key 名称会作为数据集中图像字段名，建议用语义化名称
+cameras:
+  # Follower 臂上摄像头（腕视）
+  wrist:
+    type: opencv
+    index_or_path: 0             # 摄像头编号（运行 lerobot-find-cameras opencv 查询）
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb              # rgb / bgr
+    rotation: 0                  # 0 / 90 / 180 / 270
+    warmup_s: 1                  # 连接后预热秒数
+    fourcc: MJPG                 # 视频格式编码（MJPG / YUYV），null=自动
+  # 外置顶视角摄像头
+  top:
+    type: opencv
+    index_or_path: 2             # 摄像头编号
+    fps: 30
+    width: 640
+    height: 480
+    color_mode: rgb
+    rotation: 0
+    warmup_s: 1
+    fourcc: MJPG
+
+# ---------------- 数据集 ----------------
+dataset:
+  repo_id: local/so101_demo       # 数据集 ID（local/xxx 存本地，user/xxx 上传 Hub）
+  single_task: "Perform task"     # 任务描述
+  fps: 30                         # 采集帧率，需与摄像头/控制环匹配
+  episode_time_s: 60              # 单回合录制秒数
+  reset_time_s: 60                # 回合间复位秒数
+  num_episodes: 10                # 录制回合数
+  video: true                     # 编码为视频
+  push_to_hub: false              # 是否上传 HuggingFace Hub
+  root: null                      # 数据集根目录，null=默认 $HF_LEROBOT_HOME
+  streaming_encoding: true        # 流式编码（保存快，推荐开启）
+  encoder_threads: 2              # 编码线程数
+  num_image_writer_processes: 0   # 图像写入子进程数
+  num_image_writer_threads_per_camera: 4  # 每摄像头图像写入线程数
+
+# ---------------- 显示与可视化 ----------------
+display:
+  display_data: true              # 显示摄像头画面与遥测
+  display_mode: rerun             # rerun / foxglove
+  display_compressed_images: false # 显示压缩图像（节省带宽）
+  play_sounds: true               # 语音播报事件
+
+# ---------------- 末端数据（URDF 正运动学）----------------
+# enabled=true 时，每帧额外用 URDF FK 把关节角换算成末端位姿，
+# 多存两列 observation.ee / action.ee（关节列照旧保存，旧数据/旧模型不受影响）。
+ee:
+  enabled: true                   # false = 完全按原方式只存关节
+  urdf: ../process/joint_to_ee/SO101_sim/so101_new_calib_with_handeye.urdf  # 相对本配置文件目录
+  base_link: base                 # [URDF] 链根 link
+  end_effector_link: jaw          # [URDF] 末端 link
+  # [两者通用] 末端位姿表达，写入列的维度见下：
+  #   xyz(3) / xyz_rot6d(9) / xyz_quat(7) / xyz_euler(6) / xyz_axisangle(6) / xyz_rotmat(12)
+  # 另加 gripper 1 维 -> 实际列宽 = pose_format 维数 + 1
+  pose_format: xyz_rot6d
+  quat_order: xyzw                # 仅 xyz_quat 生效：xyzw / wxyz
+  joint_unit: deg                 # [LeRobot] follower 的 use_degrees=true 即为 deg
+  joints:                         # [LeRobot 列名] -> [URDF 关节名]（只映射参与 FK 的臂关节）
+    shoulder_pan.pos: "1"
+    shoulder_lift.pos: "2"
+    elbow_flex.pos: "3"
+    wrist_flex.pos: "4"
+    wrist_roll.pos: "5"
+  gripper:                        # [LeRobot] 夹爪列，只归一化、不参与 FK
+    dataset: gripper.pos
+    mode: norm                    # norm: 存 0~1；raw: 存原始值
+    min: 0
+    max: 100
+  ik:                             # 末端 -> 关节 反解参数（replay/infer 用）：位置优先 + 零空间修姿态
+    max_iters: 30                 # 单帧最大迭代（热启动下通常 3~8 次）
+    tol_pos: 0.0005               # 位置收敛阈值 (m)
+    tol_rot: 0.005                # 姿态收敛阈值 (rad)
+    damping: 0.01                 # DLS 阻尼，越大越稳越慢
+    max_dq_deg: 12.0              # 单次迭代每关节最大步长 (deg)
+    use_limits: true              # 按 URDF 关节限位裁剪
+    deadband_deg: 0.25            # 关节命令死区 (deg)：小于该值的更新不下发，抑制静止抖动
+    max_step_deg: 8.0             # 单帧关节增量上限 (deg)，30Hz 下约 240°/s
+    limit_margin_deg: 1.0         # 限位内缩余量 (deg)
