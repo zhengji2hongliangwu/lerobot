@@ -130,6 +130,7 @@ class DatasetConfig:
 
 
 TRACKIO_RESUME_MODES = frozenset({"allow", "must", "never"})
+TRACKIO_BACKENDS = frozenset({"trackio", "swanlab"})
 
 
 @dataclass
@@ -138,9 +139,13 @@ class TrackioConfig:
 
     Runs are stored in a local SQLite database under `~/.cache/huggingface/trackio` and viewed with
     `trackio show --project <project>`. Set `space_id` to sync the run to a Hugging Face Space instead.
+
+    Set `backend="swanlab"` to log to SwanLab (https://swanlab.cn) with the same options.
     """
 
     enable: bool = False
+    # Logging backend: "trackio" (default) or "swanlab".
+    backend: str = "trackio"
     # Opt in with False to duplicate checkpoint weights in Trackio; Hub uploads are configured separately.
     disable_artifact: bool = True
     project: str = "lerobot"
@@ -159,6 +164,10 @@ class TrackioConfig:
     capture_console: bool = True
 
     def __post_init__(self) -> None:
+        if self.backend not in TRACKIO_BACKENDS:
+            raise ValueError(
+                f"trackio.backend must be one of {sorted(TRACKIO_BACKENDS)}, got {self.backend!r}."
+            )
         if self.resume is not None and self.resume not in TRACKIO_RESUME_MODES:
             raise ValueError(
                 f"trackio.resume must be one of {sorted(TRACKIO_RESUME_MODES)}, got {self.resume!r}."

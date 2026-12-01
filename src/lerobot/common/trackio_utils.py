@@ -18,9 +18,15 @@
 Runs live in a local SQLite database under ``~/.cache/huggingface/trackio`` and are viewed with
 ``trackio show --project <project>``. Setting ``--trackio.space_id`` syncs the run to a Hugging Face
 Space instead, which is the only option that survives a remote job.
+
+Set ``--trackio.backend=swanlab`` to log to SwanLab (https://swanlab.cn) instead. The SwanLab
+backend accepts the same options and additionally reads ``SWANLAB_MODE`` (cloud/local/offline/
+disabled), ``SWANLAB_WORKSPACE`` and ``SWANLAB_API_KEY`` from the environment.
 """
 
+import inspect
 import logging
+import os
 import uuid
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -36,6 +42,7 @@ if TYPE_CHECKING or _trackio_available:
     import trackio
 
 TRACKIO_MODES = frozenset({"train", "eval"})
+TRACKER_BACKENDS = frozenset({"trackio", "swanlab"})
 
 
 def cfg_to_group(cfg: TrainPipelineConfig) -> str:
@@ -55,13 +62,21 @@ def get_safe_artifact_name(name: str) -> str:
 
 
 class TrackioLogger:
-    """Logs training metrics, evaluation videos and checkpoints to Trackio."""
+    """Logs training metrics, evaluation videos and checkpoints to Trackio or SwanLab."""
 
-    def __init__(self, cfg: TrainPipelineConfig) -> None:
-        require_package("trackio", "training")
-
+    def __init__(self, cfg: TrainPipelineConfig, backend: str | None = None) -> None:
         self.cfg = cfg.trackio
         self._group = cfg_to_group(cfg)
+        self.backend = (backend or getattr(self.cfg, "backend", None) or "trackio").lower()
+        if self.backend not in TRACKER_BACKENDS:
+            raise ValueError(
+                f"Unknown tracking backend {self.backend!r}, expected one of {sorted(TRACKER_BACKENDS)}."
+            )
+        if self.backend == "swanlab":
+            self._init_swanlab(cfg)
+            return
+
+        require_package("trackio", "training")
 
         # Trackio resumes by run name. The name is generated once, persisted with the checkpoint's
         # train_config.json, and reused when the checkpoint is resumed. "allow" reattaches to that run when
@@ -100,6 +115,68 @@ class TrackioLogger:
             where = f'trackio show --project "{self.cfg.project}"'
         logging.info(f"Track this run --> {colored(where, 'yellow', attrs=['bold'])}")
 
+    def _init_swanlab(self, cfg: TrainPipelineConfig) -> None:
+        try:
+            import swanlab
+        except ImportError as exc:
+            raise ImportError("SwanLab is not installed. Install it with `pip install swanlab`.") from exc
+        self._swanlab = swanlab
+
+        generated = self.cfg.run_name is None
+        if generated:
+            if cfg.resume and self.cfg.resume != "must":
+                logging.warning(
+                    "The resumed checkpoint has no SwanLab run name, starting a new run. Pass "
+                    "`--trackio.run_name=<previous run>` to reattach to an existing one."
+                )
+            self.cfg.run_name = f"{cfg.job_name}-{uuid.uuid4().hex[:8]}"
+
+        # SwanLab renamed these keyword arguments across releases (`experiment_name`/`logdir` in
+        # 0.6.x, `name`/`log_dir` in 0.10+), so only pass what the installed version accepts.
+        try:
+            params = inspect.signature(swanlab.init).parameters
+        except (TypeError, ValueError):
+            params = {}
+
+        logdir = str(Path(cfg.output_dir) / "swanlog")
+        init_kwargs = {
+            "project": self.cfg.project,
+            "tags": [self._group],
+            "config": cfg.to_dict(),
+            "mode": os.environ.get("SWANLAB_MODE", "cloud"),
+        }
+        if "name" in params:
+            init_kwargs["name"] = self.cfg.run_name
+        elif "experiment_name" in params:
+            init_kwargs["experiment_name"] = self.cfg.run_name
+        else:
+            init_kwargs["name"] = self.cfg.run_name
+        if "log_dir" in params:
+            init_kwargs["log_dir"] = logdir
+        elif "logdir" in params:
+            init_kwargs["logdir"] = logdir
+        workspace = os.environ.get("SWANLAB_WORKSPACE")
+        if workspace and "workspace" in params:
+            init_kwargs["workspace"] = workspace
+        # `SWANLAB_API_KEY` is read from the environment by both 0.6.x and 0.10.x.
+        if cfg.resume and not generated:
+            if "id" in params:
+                init_kwargs["id"] = self.cfg.run_name
+            if "resume" in params:
+                init_kwargs["resume"] = "must"
+
+        self._run = swanlab.init(**init_kwargs)
+
+        logging.info(colored("Logs will be synced with SwanLab.", "blue", attrs=["bold"]))
+        url = getattr(self._run, "url", None)
+        if url:
+            logging.info(f"Track this run --> {colored(url, 'yellow', attrs=['bold'])}")
+        else:
+            logging.info(
+                "Track this run in the SwanLab dashboard --> "
+                f"{colored(f'project={self.cfg.project} run={self.cfg.run_name}', 'yellow', attrs=['bold'])}"
+            )
+
     def log_policy(self, checkpoint_dir: Path) -> None:
         """Uploads the policy weights of a checkpoint as a Trackio ``model`` artifact.
 
@@ -107,6 +184,11 @@ class TrackioLogger:
         best-effort: a failure is logged, never raised, so a flaky Space cannot kill a training run.
         """
         if self.cfg.disable_artifact:
+            return
+        if self.backend == "swanlab":
+            logging.info(
+                "SwanLab does not upload model artifacts; checkpoint stays on disk: %s", checkpoint_dir
+            )
             return
         try:
             self._upload_policy_artifact(checkpoint_dir)
@@ -149,8 +231,8 @@ class TrackioLogger:
         """Logs scalar metrics under ``<mode>/<key>``.
 
         With ``step`` the metrics are placed on the run's step axis. With ``custom_step_key`` (asynchronous
-        RL, where several clocks coexist) the metrics are logged on Trackio's auto-incremented step and the
-        custom step is kept as a plain metric, to be selected as the x-axis in the dashboard.
+        RL, where several clocks coexist) the metrics are logged on the tracker's auto-incremented step and
+        the custom step is kept as a plain metric, to be selected as the x-axis in the dashboard.
         """
         if mode not in TRACKIO_MODES:
             raise ValueError(mode)
@@ -170,7 +252,12 @@ class TrackioLogger:
 
         if not batch_data:
             return
-        if custom_step_key is not None:
+        if self.backend == "swanlab":
+            if custom_step_key is not None:
+                self._swanlab.log(batch_data)
+            else:
+                self._swanlab.log(batch_data, step=step)
+        elif custom_step_key is not None:
             trackio.log(batch_data)
         else:
             trackio.log(batch_data, step=step)
@@ -179,9 +266,22 @@ class TrackioLogger:
         """Logs a video file under ``<mode>/video``."""
         if mode not in TRACKIO_MODES:
             raise ValueError(mode)
+        if self.backend == "swanlab":
+            video_cls = getattr(self._swanlab, "Video", None)
+            if video_cls is None:
+                logging.warning(f"SwanLab Video API is unavailable; skipping {video_path}")
+                return
+            try:
+                self._swanlab.log({f"{mode}/video": video_cls(video_path)}, step=step)
+            except Exception as exc:  # noqa: BLE001 - a video failure must not kill training
+                logging.warning(f"Skipping SwanLab video upload for {video_path}: {exc}")
+            return
         video = trackio.Video(video_path, caption=f"{mode} step {step}")
         trackio.log({f"{mode}/video": video}, step=step)
 
     def finish(self) -> None:
         """Flushes pending logs and closes the run."""
+        if self.backend == "swanlab":
+            self._swanlab.finish()
+            return
         trackio.finish()
