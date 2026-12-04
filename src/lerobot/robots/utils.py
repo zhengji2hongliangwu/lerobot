@@ -91,6 +91,10 @@ def make_robot_from_config(config: RobotConfig) -> Robot:
         from .bi_rebot_b601_follower import BiRebotB601Follower
 
         return BiRebotB601Follower(config)
+    elif config.type == "galaxea_r1pro":
+        from .galaxea_r1pro.galaxea_r1pro import GalaxeaR1Pro
+
+        return GalaxeaR1Pro(config)
     elif config.type == "mock_robot":
         from tests.mocks.mock_robot import MockRobot
 

@@ -1,0 +1,44 @@
+# Galaxea R1 Pro 回放专用接口配置
+#
+# 本机：ros.discovery_server = 127.0.0.1:11811
+# 远程工作站：改成机器人可达地址，例如
+#   无线 10.25.20.0/24   10.25.20.96:11811（当前机器人 wlan0）
+#   有线 192.168.2.0/24  192.168.2.150:11811（当前机器人 eth0）
+#   机器人 AP            192.168.80.1:11811
+# 远程时 fastdds_profile 保持 null、localhost_only 保持 false。
+#
+# 数据集动作列使用 torso_joint1..4，因此这里把腿部逻辑名也配成 torso_joint*，
+# 这样回放时数据集列名与机器人动作键完全一致。
+
+robot:
+  type: galaxea_r1pro
+  arm: both
+  cameras: []                # 回放不需要相机
+  images:
+    decode: false
+  limits:
+    max_relative_target: 0.35   # 回放允许跟踪录制动作的单帧增量（约 0.3 rad）
+    gripper_max_step: 100.0
+    arm_velocity_limit: [3.0, 3.0, 3.0, 3.0, 5.0, 5.0, 5.0]
+    gripper_velocity_limit: 100.0
+  timeouts:
+    stale: 1.0
+    connect: 5.0
+
+ros:
+  discovery_server: 127.0.0.1:11811   # 远程改成 <机器人IP>:11811，例如 10.25.20.96:11811
+  domain_id: null
+  rmw: rmw_fastrtps_cpp
+  localhost_only: false
+  fastdds_profile: null
+  env: {}
+
+interface:
+  joints:
+    arm: [arm_joint1, arm_joint2, arm_joint3, arm_joint4, arm_joint5, arm_joint6, arm_joint7]
+    arm_position_indices: [0, 1, 2, 3, 4, 5, 6]
+    gripper: gripper
+    gripper_position_index: 0
+    legs: [torso_joint1, torso_joint2, torso_joint3, torso_joint4]
+    leg_position_indices: [0, 1, 2, 3]
+    leg_velocity_limit: 1.5

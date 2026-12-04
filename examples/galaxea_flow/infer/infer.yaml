@@ -1,0 +1,27 @@
+# ============================================================
+# Galaxea R1 Pro 实机推理配置（infer/infer.py 读取）
+# ============================================================
+# 用法（仓库根目录）：
+#   python examples/galaxea_flow/infer/infer.py
+#   python examples/galaxea_flow/infer/infer.py --policy-path /path/to/pretrained_model
+#   python examples/galaxea_flow/infer/infer.py --task "pick up the cup" --duration 30
+
+# 训练产物；相对路径按仓库根目录解析
+policy:
+  path: examples/galaxea_flow/train/outputs/act_r1pro/checkpoints/last/pretrained_model
+
+robot:
+  # 相对本配置文件目录
+  config_path: ../robot.yaml
+  arm: both
+  image_streams: [wrist_left, wrist_right, head_left, head_right]
+
+strategy: base            # base=不录制；episodic 等策略需要额外 dataset 配置
+task: "pick up the object"
+fps: 15                   # 必须与训练数据一致
+duration: 60              # 秒；0 表示一直运行
+device: cuda
+
+display:
+  display_data: true
+  display_mode: rerun     # rerun / foxglove

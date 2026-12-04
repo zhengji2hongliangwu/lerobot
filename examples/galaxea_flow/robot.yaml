@@ -1,0 +1,80 @@
+# Galaxea R1 Pro 录制 / 推理共用接口配置
+#
+# record/record.py 与 infer/infer.py 都读取本文件（可通过各自 YAML 的
+# robot.config_path 覆盖）。与 replay/robot_replay.yaml 的区别：
+#   - 打开 4 路相机（数据集里的 observation.images.*）
+#   - 保留 torso_joint1..4，使动作键与训练数据一致
+#   - 单帧增量限幅更保守，便于首次上机
+#
+# 本机：ros.discovery_server = 127.0.0.1:11811
+# 远程工作站：改成机器人可达地址，例如
+#   无线 10.25.20.0/24   10.25.20.96:11811（当前机器人 wlan0）
+#   有线 192.168.2.0/24  192.168.2.150:11811（当前机器人 eth0）
+#   机器人 AP            192.168.80.1:11811
+# 远程时 fastdds_profile 必须是 null（机器人本机的 profile 指向 127.0.0.1），
+# localhost_only 必须是 false。
+
+robot:
+  type: galaxea_r1pro
+  arm: both
+  cameras: [wrist_left, wrist_right, head_left, head_right]
+  images:
+    decode: true
+  # 可选：自定义 observation.state 的键集合与顺序。
+  # 不配置（或 keys: null）= 使用 arm / legs / 夹爪推导出的全部键。
+  # 这里只影响 state；action 仍是上面 arm/legs 决定的完整动作空间。
+  # 例：只保留右臂 + 夹爪，state 为 8 维：
+  # state:
+  #   keys:
+  #     [right_arm_joint1.pos, right_arm_joint2.pos, right_arm_joint3.pos,
+  #      right_arm_joint4.pos, right_arm_joint5.pos, right_arm_joint6.pos,
+  #      right_arm_joint7.pos, right_gripper.pos]
+  limits:
+    max_relative_target: 0.05   # rad，单帧相对限幅；首次上机建议 0.02~0.05
+    gripper_max_step: 5.0       # 夹爪单位 0~100
+    arm_velocity_limit: [3.0, 3.0, 3.0, 3.0, 5.0, 5.0, 5.0]
+    gripper_velocity_limit: 50.0
+  timeouts:
+    stale: 1.0
+    connect: 5.0
+
+ros:
+  discovery_server: 127.0.0.1:11811   # 远程改成 <机器人IP>:11811，例如 10.25.20.96:11811
+  domain_id: null
+  rmw: rmw_fastrtps_cpp
+  localhost_only: false               # 远程必须 false
+  fastdds_profile: null               # 远程必须 null；机器人本机可填 /opt/galaxea/find_server/super_client_profile.xml
+  env: {}
+
+interface:
+  # 输出分辨率与现有数据集一致：腕部 640x360，头部 640x512。
+  # 改分辨率会改变 observation.images.* 的 shape，训练/推理需同步。
+  cameras:
+    wrist_left:
+      topic: /hdas/camera_wrist_left/color/image_raw/compressed
+      width: 640
+      height: 360
+    wrist_right:
+      topic: /hdas/camera_wrist_right/color/image_raw/compressed
+      width: 640
+      height: 360
+    head_left:
+      topic: /hdas/camera_head/left_raw/image_raw_color/compressed
+      width: 640
+      height: 512
+      undistort: true
+    head_right:
+      topic: /hdas/camera_head/right_raw/image_raw_color/compressed
+      width: 640
+      height: 512
+      undistort: true
+
+  joints:
+    arm: [arm_joint1, arm_joint2, arm_joint3, arm_joint4, arm_joint5, arm_joint6, arm_joint7]
+    arm_position_indices: [0, 1, 2, 3, 4, 5, 6]
+    gripper: gripper
+    gripper_position_index: 0
+    # 腿部逻辑名与数据集列名保持一致：torso_joint1..4
+    legs: [torso_joint1, torso_joint2, torso_joint3, torso_joint4]
+    leg_position_indices: [0, 1, 2, 3]
+    leg_velocity_limit: 1.5

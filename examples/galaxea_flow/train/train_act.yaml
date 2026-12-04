@@ -1,0 +1,26 @@
+# ============================================================
+# Galaxea R1 Pro ACT 微调配置（train/train.py 读取）
+# ============================================================
+# 用法（仓库根目录）：
+#   python examples/galaxea_flow/train/train.py
+#   python examples/galaxea_flow/train/train.py --steps=5000 --batch_size=4
+#   python examples/galaxea_flow/train/train.py --config=examples/galaxea_flow/train/train_act.yaml
+#
+# CLI 参数优先级高于本文件，可临时覆盖任意字段。
+
+dataset:
+  repo_id: local/r1pro_data
+  root: /home/nvidia/jizheng/r1pro-data-convert/output/data
+
+policy:
+  type: act
+  device: cuda
+  push_to_hub: false
+
+output_dir: examples/galaxea_flow/train/outputs/act_r1pro
+job_name: act_r1pro
+batch_size: 8
+num_workers: 4
+steps: 20000
+save_freq: 2000
+seed: 1000

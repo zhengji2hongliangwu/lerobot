@@ -15,7 +15,8 @@
 # limitations under the License.
 
 from .config import RobotConfig
+from .galaxea_r1pro import GalaxeaR1ProConfig  # noqa: F401
 from .robot import Robot
 from .utils import make_robot_from_config
 
-__all__ = ["Robot", "RobotConfig", "make_robot_from_config"]
+__all__ = ["GalaxeaR1ProConfig", "Robot", "RobotConfig", "make_robot_from_config"]

@@ -432,7 +432,7 @@ explicit = true
 torchcodec = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'arm64')" }]
 
 [tool.setuptools.package-data]
-lerobot = ["sim/integrations/*.json", "annotations/steerable_pipeline/prompts/*.txt", "configs/recipes/*.yaml"]
+lerobot = ["sim/integrations/*.json", "annotations/steerable_pipeline/prompts/*.txt", "configs/recipes/*.yaml", "robots/galaxea_r1pro/configs/*.yaml"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

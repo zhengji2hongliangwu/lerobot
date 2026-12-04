@@ -1,0 +1,32 @@
+# ============================================================
+# Galaxea R1 Pro 回退回放配置（replay_sdk.py）
+# 标准回放请用 lerobot-replay，见 README
+# ============================================================
+
+# ---------------- 数据集 ----------------
+dataset:
+  # LeRobot v3.0 数据集根目录（包含 meta/ data/ videos/）
+  root: /home/nvidia/jizheng/r1pro-data-convert/output/data
+  repo_id: local/r1pro_data          # 仅作标识
+  episodes: [0]                      # 要回放的 episode 列表
+
+# ---------------- 机器人 ----------------
+robot:
+  # SDK YAML；本机/远程切换改其中的 ros.discovery_server
+  config: robot_replay.yaml
+  # 数据集动作列名 -> 机器人动作键（不需要改名时留空）
+  # 例：{torso_joint1.pos: leg_joint1.pos}
+  action_map: {}
+
+# ---------------- 回放控制 ----------------
+replay:
+  fps: null                # null = 跟随数据集 fps
+  preposition: true        # 先缓慢移动到首帧姿态，避免大跳变
+  preposition_hz: 10       # 预移动控制频率
+  preposition_step: 0.03   # 预移动单步关节增量（rad）
+  preposition_gripper_step: 5.0
+  preposition_timeout_s: 10
+  preposition_tol: 0.12    # 关节（不含夹爪）误差小于该值即开始回放
+  preposition_gripper_tol: 3.0
+  hold_s: 2.0              # 结束后保持末帧姿态的秒数
+  play_sounds: false

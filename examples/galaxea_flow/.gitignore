@@ -1,0 +1,4 @@
+# 训练/处理产物
+outputs/
+process/output_meta/
+datasets/

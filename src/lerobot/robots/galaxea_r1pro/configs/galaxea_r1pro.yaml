@@ -1,0 +1,67 @@
+# Galaxea R1 Pro 配置文件（LeRobot）
+#
+# 本机运行：ros.discovery_server = 127.0.0.1:11811
+# 远程运行：改成机器人可达地址，例如
+#   有线        192.168.2.150:11811
+#   机器人 AP   192.168.80.1:11811
+# 远程时 fastdds_profile 保持 null、localhost_only 保持 false。
+# 其余话题、关节映射、限幅无需修改。
+#
+# 远程时不要设置 FASTRTPS_DEFAULT_PROFILES_FILE（机器人上的 profile 指向 127.0.0.1），
+# 保持 fastdds_profile: null 即可。
+
+robot:
+  type: galaxea_r1pro
+  arm: right                  # right / left / both
+  cameras: [wrist_right]      # 可加 wrist_left / head_left / head_right（头部为 h264，需 pip install av）
+  images:
+    decode: true              # false 可只使用本体感受，降低 CPU
+  limits:
+    max_relative_target: 0.05 # rad，单步相对限幅；null 关闭
+    gripper_max_step: 5.0     # 夹爪单位 0~100
+    arm_velocity_limit: 1.0   # rad/s
+    gripper_velocity_limit: 50.0
+  timeouts:
+    stale: 1.0                # 观测超过该时长未更新则报错
+    connect: 5.0              # 等待首帧超时
+
+ros:
+  discovery_server: 127.0.0.1:11811   # 远程时改这一行
+  domain_id: null
+  rmw: rmw_fastrtps_cpp
+  localhost_only: false
+  fastdds_profile: null
+  env: {}
+
+interface:
+  # 每路相机可单独设置输出分辨率（解码后缩放）；不写 width/height 用原生分辨率。
+  # head_left / head_right 加 undistort: true 可按 /calib/head_*/camera_info 去畸变。
+  cameras:
+    wrist_right:
+      topic: /hdas/camera_wrist_right/color/image_raw/compressed
+      width: 640
+      height: 480
+    wrist_left:
+      topic: /hdas/camera_wrist_left/color/image_raw/compressed
+      width: 640
+      height: 480
+    head_left:
+      topic: /hdas/camera_head/left_raw/image_raw_color/compressed
+      width: 960
+      height: 768
+      undistort: true
+    head_right:
+      topic: /hdas/camera_head/right_raw/image_raw_color/compressed
+      width: 960
+      height: 768
+      undistort: true
+
+  joints:
+    arm: [arm_joint1, arm_joint2, arm_joint3, arm_joint4, arm_joint5, arm_joint6, arm_joint7]
+    arm_position_indices: [0, 1, 2, 3, 4, 5, 6]
+    gripper: gripper
+    gripper_position_index: 0
+    # 腿部（躯干 4 关节）：取消注释即启用，观测/动作会增加 leg_joint1..4.pos。
+    # legs: [leg_joint1, leg_joint2, leg_joint3, leg_joint4]
+    # leg_position_indices: [0, 1, 2, 3]
+    # leg_velocity_limit: 1.0

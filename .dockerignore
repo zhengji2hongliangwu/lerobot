@@ -24,7 +24,13 @@ media
 
 # Local virtualenvs (the image provides its own)
 .venv
+.venv*
 venv
+
+# Example datasets / outputs
+examples/*/datasets
+examples/*/train/outputs
+examples/*/process/output_meta
 
 
 # Logging
